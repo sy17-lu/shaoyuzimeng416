@@ -665,3 +665,17 @@ DeepSeek-V4.1-Flash
 
 ---
 
+
+## 2026-11-25（第五十一条）
+
+### 时间
+2026-11-25
+
+### 使用模型
+DeepSeek-V4.1-Flash
+
+### 提示词内容
+选A,并且全部给我提交到github中（将 lusyzm/index.html 中链接到的根目录页面的「返回首页」全部改为指向 lusyzm/index.html）
+
+---
+
