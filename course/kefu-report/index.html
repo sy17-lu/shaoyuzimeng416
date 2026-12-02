@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>客服训练 · 五页汇报</title>
+<!--
+  作者：邵玉紫檬
+  建立时间：2026-11-25
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：客服训练五页成果汇报（聊天 / 语音 / 在线客服 / 知识库 / 图像识别）
+-->
+<link rel="stylesheet" href="../../cdn/fonts/fonts.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --SYZM_bg: #0B1214;
+    --SYZM_panel: #111B1E;
+    --SYZM_line: #23363A;
+    --SYZM_text: #E9F1EF;
+    --SYZM_muted: #8CA3A0;
+    --SYZM_mint: #7EE0C3;
+    --SYZM_gold: #E8C07D;
+  }
+  body {
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--SYZM_bg); color: var(--SYZM_text); line-height: 1.7;
+    padding: 0 24px 70px;
+  }
+  .SYZM_wrap { max-width: 1080px; margin: 0 auto; }
+
+  /* 顶栏 */
+  .SYZM_top {
+    display: flex; justify-content: space-between; align-items: center; gap: 14px;
+    padding: 24px 0 14px; border-bottom: 1px solid var(--SYZM_line);
+  }
+  .SYZM_brand {
+    font-family: 'Fraunces', serif; font-size: .88rem; letter-spacing: .12em; color: var(--SYZM_mint);
+  }
+  .SYZM_top a {
+    font-family: 'Fraunces', serif; font-size: .86rem; color: var(--SYZM_text);
+    text-decoration: none; border-bottom: 1px solid var(--SYZM_mint); padding-bottom: 2px;
+  }
+
+  /* 封面 */
+  .SYZM_hero { padding: 54px 0 30px; }
+  .SYZM_kicker { font-size: .76rem; letter-spacing: .24em; text-transform: uppercase; color: var(--SYZM_muted); }
+  .SYZM_h1 {
+    font-family: 'Fraunces', serif; font-weight: 300; letter-spacing: -.02em;
+    font-size: clamp(2.3rem, 6.4vw, 4rem); line-height: 1.06; margin: 16px 0 18px;
+  }
+  .SYZM_h1 em { font-style: italic; font-weight: 600; color: var(--SYZM_gold); }
+  .SYZM_lead { font-size: .95rem; color: var(--SYZM_muted); max-width: 680px; line-height: 2; }
+  .SYZM_meta {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+  }
+  .SYZM_meta span {
+    font-size: .76rem; letter-spacing: .06em; padding: 6px 14px;
+    border: 1px solid var(--SYZM_line); border-radius: 999px; color: var(--SYZM_muted);
+  }
+
+  /* 概览数字 */
+  .SYZM_stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px; background: var(--SYZM_line); border: 1px solid var(--SYZM_line); margin: 34px 0 8px;
+  }
+  .SYZM_stat { background: var(--SYZM_panel); padding: 20px 22px; }
+  .SYZM_stat b {
+    display: block; font-family: 'Fraunces', serif; font-size: 1.8rem;
+    font-weight: 600; color: var(--SYZM_mint); letter-spacing: .02em;
+  }
+  .SYZM_stat small { font-size: .74rem; letter-spacing: .1em; color: var(--SYZM_muted); }
+
+  /* 章节 */
+  .SYZM_sec { margin-top: 54px; }
+  .SYZM_sec_head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .SYZM_no {
+    font-family: 'Fraunces', serif; font-size: .95rem; letter-spacing: .12em; color: var(--SYZM_gold);
+  }
+  .SYZM_sec_head h2 {
+    font-family: 'Fraunces', 'Songti SC', serif; font-size: 1.5rem; font-weight: 600; letter-spacing: .02em;
+  }
+  .SYZM_sec_head .SYZM_file {
+    font-family: Consolas, monospace; font-size: .76rem; color: var(--SYZM_mint);
+    background: rgba(126, 224, 195, .1); border: 1px solid rgba(126, 224, 195, .28);
+    padding: 2px 9px; border-radius: 4px;
+  }
+  .SYZM_sec p.SYZM_desc { font-size: .9rem; color: var(--SYZM_muted); margin-top: 10px; max-width: 760px; line-height: 2; }
+
+  /* 截图 */
+  .SYZM_shot {
+    display: block; margin-top: 18px; border: 1px solid var(--SYZM_line);
+    background: #060C0D; overflow: hidden;
+  }
+  .SYZM_shot img {
+    display: block; width: 100%; height: auto; max-height: 620px; object-fit: contain;
+    transition: transform .35s ease;
+  }
+  .SYZM_shot:hover img { transform: scale(1.012); }
+  .SYZM_cap {
+    font-size: .76rem; color: var(--SYZM_muted); margin-top: 8px; letter-spacing: .04em;
+  }
+
+  /* 要点 */
+  .SYZM_points {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px; background: var(--SYZM_line); border: 1px solid var(--SYZM_line);
+    margin-top: 18px;
+  }
+  .SYZM_point { background: var(--SYZM_panel); padding: 16px 18px; }
+  .SYZM_point h4 {
+    font-size: .78rem; letter-spacing: .12em; color: var(--SYZM_mint);
+    text-transform: uppercase; margin-bottom: 6px; font-weight: 600;
+  }
+  .SYZM_point p { font-size: .84rem; color: #C6D6D3; line-height: 1.95; }
+  .SYZM_point code {
+    font-family: Consolas, monospace; font-size: .78rem; color: var(--SYZM_gold);
+    background: rgba(232, 192, 125, .1); padding: 1px 5px; border-radius: 3px;
+  }
+
+  /* 汇总表 */
+  .SYZM_table_wrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--SYZM_line); }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 720px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--SYZM_line); }
+  th {
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--SYZM_muted); font-weight: 600; background: var(--SYZM_panel);
+  }
+  td { color: #C6D6D3; }
+  tbody tr:hover td { background: rgba(126, 224, 195, .04); }
+  td code { font-family: Consolas, monospace; font-size: .78rem; color: var(--SYZM_mint); }
+
+  /* 小结 */
+  .SYZM_takeaways { margin-top: 20px; display: grid; gap: 12px; }
+  .SYZM_takeaway {
+    border-left: 2px solid var(--SYZM_gold); padding: 4px 0 4px 16px;
+    font-size: .88rem; color: #C6D6D3; line-height: 2;
+  }
+  .SYZM_takeaway b { color: var(--SYZM_text); }
+
+  .SYZM_btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 42px; }
+  .SYZM_btn {
+    display: inline-block; font-size: .84rem; letter-spacing: .06em; text-decoration: none;
+    padding: 11px 24px; border: 1px solid var(--SYZM_mint); color: var(--SYZM_mint);
+    transition: background .2s, color .2s;
+  }
+  .SYZM_btn:hover { background: var(--SYZM_mint); color: #08100F; }
+  .SYZM_btn.SYZM_plain { border-color: var(--SYZM_line); color: var(--SYZM_muted); }
+  .SYZM_btn.SYZM_plain:hover { background: var(--SYZM_panel); color: var(--SYZM_text); }
+
+  .SYZM_foot {
+    margin-top: 46px; padding-top: 16px; border-top: 1px solid var(--SYZM_line);
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-family: 'Fraunces', serif; font-size: .8rem; color: var(--SYZM_muted);
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 0 16px 54px; }
+    .SYZM_hero { padding-top: 36px; }
+    .SYZM_shot img { max-height: none; }
+  }
+</style>
+</head>
+<body>
+<div class="SYZM_wrap">
+
+  <header class="SYZM_top">
+    <span class="SYZM_brand">kefu training · 客服训练</span>
+    <a href="../../index.html">返回首页</a>
+  </header>
+
+  <section class="SYZM_hero">
+    <div class="SYZM_kicker">Project Report · Five Pages</div>
+    <h1 class="SYZM_h1">客服训练<br>五个页面 · <em>一次汇报</em></h1>
+    <p class="SYZM_lead">
+      这一组页面围绕「智能客服」同一个主题，把大模型能力拆成五种入口：聊天、语音、在线客服、知识库问答、图像识别。
+      五页共用一套深色外壳与「左输入 / 右输出」布局，本地 <code>start.bat</code> 一键起服务，前端跑在 8416 端口。
+    </p>
+    <div class="SYZM_meta">
+      <span>邵玉紫檬 · 24002120416</span>
+      <span>2026-11-25</span>
+      <span>本地：localhost:8416</span>
+      <span>DeepSeek-V4.1-Flash 协作</span>
+    </div>
+  </section>
+
+  <div class="SYZM_stats">
+    <div class="SYZM_stat"><b>05</b><small>页面</small></div>
+    <div class="SYZM_stat"><b>04</b><small>AI 能力</small></div>
+    <div class="SYZM_stat"><b>01</b><small>统一外壳</small></div>
+    <div class="SYZM_stat"><b>8416</b><small>本地端口</small></div>
+  </div>
+
+  <!-- 01 语音识别 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head">
+      <span class="SYZM_no">01</span>
+      <h2>AI 语音识别</h2>
+      <span class="SYZM_file">speech.html</span>
+    </div>
+    <p class="SYZM_desc">上传一段录音，点击「开始识别」，右侧即输出转写文字；支持录音回放、文件大小与时长展示，识别模型为 <code>qwen-audio-3.0-aer-flash</code>。</p>
+    <a class="SYZM_shot" href="imgs/01.png" target="_blank" rel="noopener">
+      <img src="imgs/01.png" alt="AI 语音识别页面截图" loading="lazy">
+    </a>
+    <p class="SYZM_cap">截图：录音已上传（63.9 KB），右侧转写结果为「我要高分通过高级网页设计这门课程。」　点击图片可查看原图</p>
+    <div class="SYZM_points">
+      <div class="SYZM_point"><h4>接口</h4><p><code>POST /api/asr/transcribe</code>，表单上传音频后返回纯文本。</p></div>
+      <div class="SYZM_point"><h4>交互</h4><p>开始录音 / 停止、进度条拖动、重新识别与清空，状态在左侧就地反馈。</p></div>
+      <div class="SYZM_point"><h4>细节</h4><p>录音文件名带时间戳，右侧标注模型、音频时长、大小，便于核对。</p></div>
+    </div>
+  </section>
+
+  <!-- 02 聊天助手 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head">
+      <span class="SYZM_no">02</span>
+      <h2>AI 聊天助手</h2>
+      <span class="SYZM_file">chat.html</span>
+    </div>
+    <p class="SYZM_desc">通用对话页：Enter 发送、Shift+Enter 换行，支持清空对话；后端接口 <code>POST /api/chat</code>，模型为 DeepSeek V3，页脚实时显示本次回答使用的模型。</p>
+    <a class="SYZM_shot" href="imgs/02.png" target="_blank" rel="noopener">
+      <img src="imgs/02.png" alt="AI 聊天助手页面截图" loading="lazy">
+    </a>
+    <p class="SYZM_cap">截图：三轮问答，AI 主动列出「学习 / 生活 / 技术 / 其他」四类可协助范围，并说明隐私处理方式</p>
+    <div class="SYZM_points">
+      <div class="SYZM_point"><h4>布局</h4><p>居中单栏对话流，AI 左侧、用户右侧，气泡颜色区分角色。</p></div>
+      <div class="SYZM_point"><h4>状态</h4><p>底部状态条显示「回答成功 · deepseek-ai/DeepSeek-V3」，异常时换成失败提示。</p></div>
+      <div class="SYZM_point"><h4>可用性</h4><p>输入框占位文案直接写明快捷键，减少试错。</p></div>
+    </div>
+  </section>
+
+  <!-- 03 在线客服 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head">
+      <span class="SYZM_no">03</span>
+      <h2>智能在线客服</h2>
+      <span class="SYZM_file">service.html</span>
+    </div>
+    <p class="SYZM_desc">最贴近真实业务的一页：顶部标明「在线 · 7×24 小时为你服务」，回答带「智能摘要」小标题和编号步骤，底部还有常见问题快捷标签，一点即问。</p>
+    <a class="SYZM_shot" href="imgs/03.png" target="_blank" rel="noopener">
+      <img src="imgs/03.png" alt="智能在线客服页面截图" loading="lazy">
+    </a>
+    <p class="SYZM_cap">截图：提问「如何启动这个项目的后端服务？」→ 回答给出进入后端目录、准备环境、配置环境变量三步，页脚显示模型 <code>qiniu/comatus-free</code></p>
+    <div class="SYZM_points">
+      <div class="SYZM_point"><h4>接口</h4><p><code>POST /api/service/chat</code>，七牛模型 <code>qiniu/comatus-free</code>。</p></div>
+      <div class="SYZM_point"><h4>引导</h4><p>三个高频问题做成快捷 chips：后端启动、看不到图片、AI 每天使用。</p></div>
+      <div class="SYZM_point"><h4>可读性</h4><p>回答用编号步骤 + 代码块排版，便于照着操作。</p></div>
+    </div>
+  </section>
+
+  <!-- 04 知识库问答 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head">
+      <span class="SYZM_no">04</span>
+      <h2>知识库智能问答</h2>
+      <span class="SYZM_file">knowledge.html</span>
+    </div>
+    <p class="SYZM_desc">RAG 路线：左侧上传 docx / txt / md / pdf 文档并「上传并解析」，右侧基于知识库提问；每条答案下方列出「资料来源」，可追溯到具体文件与条目。</p>
+    <a class="SYZM_shot" href="imgs/04.png" target="_blank" rel="noopener">
+      <img src="imgs/04.png" alt="知识库智能问答页面截图" loading="lazy">
+    </a>
+    <p class="SYZM_cap">截图：知识库含 3 个文件（项目报告、FAQ、项目指南），提问后端启动方式后答案标注「资料 4」「资料 1」等来源</p>
+    <div class="SYZM_points">
+      <div class="SYZM_point"><h4>接口组</h4><p><code>POST /api/kb/upload</code> 上传、<code>GET /api/kb/files</code> 列表、<code>POST /api/kb/ask</code> 提问。</p></div>
+      <div class="SYZM_point"><h4>可信度</h4><p>答案带编号引用，底部「参考资料」逐条列出文件名与条目名，降低幻觉风险。</p></div>
+      <div class="SYZM_point"><h4>管理</h4><p>文件条目显示类型、大小、上传时间，并支持删除。</p></div>
+    </div>
+  </section>
+
+  <!-- 05 图像识别 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head">
+      <span class="SYZM_no">05</span>
+      <h2>AI 图像识别</h2>
+      <span class="SYZM_file">vision.html</span>
+    </div>
+    <p class="SYZM_desc">选择一张图片即可生成中文描述，右侧输出按「整体场景 → 人物衣着 → 环境物件 → 细节」组织的段落，模型为 <code>deepseek/deepseek-vl-flash-vision-exp</code>。</p>
+    <a class="SYZM_shot" href="imgs/05.png" target="_blank" rel="noopener">
+      <img src="imgs/05.png" alt="AI 图像识别页面截图" loading="lazy">
+    </a>
+    <p class="SYZM_cap">截图：上传 1.11 MB 的咖啡馆照片，右侧描述准确识别出人物姿态、格纹外套、咖啡杯、木质隔断与画面右侧的深色字母图案</p>
+    <div class="SYZM_points">
+      <div class="SYZM_point"><h4>接口</h4><p><code>POST /api/vision/describe</code>，图片转 Base64 后随请求发送。</p></div>
+      <div class="SYZM_point"><h4>写实度</h4><p>描述不止"有个人在喝咖啡"，还补充了衣着材质、光源方向与背景结构。</p></div>
+      <div class="SYZM_point"><h4>闭环</h4><p>识别后可继续在聊天页追问，五个页面互相引流。</p></div>
+    </div>
+  </section>
+
+  <!-- 汇总表 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head"><span class="SYZM_no">06</span><h2>五页一览</h2></div>
+    <div class="SYZM_table_wrap">
+      <table>
+        <thead>
+          <tr><th>页面</th><th>定位</th><th>核心接口</th><th>模型 / 实现</th><th>关键交互</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>speech.html</code></td><td>语音转文字</td><td><code>/api/asr/transcribe</code></td><td>qwen-audio-3.0-aer-flash</td><td>录音、回放、重新识别</td></tr>
+          <tr><td><code>chat.html</code></td><td>通用对话</td><td><code>/api/chat</code></td><td>DeepSeek V3</td><td>Enter 发送、清空对话</td></tr>
+          <tr><td><code>service.html</code></td><td>在线客服</td><td><code>/api/service/chat</code></td><td>qiniu/comatus-free</td><td>快捷问题、编号步骤回答</td></tr>
+          <tr><td><code>knowledge.html</code></td><td>知识库问答</td><td><code>/api/kb/upload · files · ask</code></td><td>DeepSeek V3 + RAG</td><td>上传解析、来源引用</td></tr>
+          <tr><td><code>vision.html</code></td><td>图像描述</td><td><code>/api/vision/describe</code></td><td>deepseek-vl-flash-vision-exp</td><td>选图、生成描述</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 小结 -->
+  <section class="SYZM_sec">
+    <div class="SYZM_sec_head"><span class="SYZM_no">07</span><h2>做下来记住的三件事</h2></div>
+    <div class="SYZM_takeaways">
+      <div class="SYZM_takeaway"><b>① 外壳统一，内容才显得是一个产品。</b>五页共用顶栏、留白、圆角与状态条；换页只换中间的输入输出区，用户不用重新学。</div>
+      <div class="SYZM_takeaway"><b>② 每个 AI 能力都要有"看得见的证据"。</b>语音页显示时长与文件大小，知识库页给出资料来源，客服页脚标明模型——让结果可核对，而不是黑盒。</div>
+      <div class="SYZM_takeaway"><b>③ 失败路径也是设计的一部分。</b>上传超限、未选文件、接口超时都给了就地提示；没有这些，演示时一卡住就讲不下去。</div>
+    </div>
+  </section>
+
+  <div class="SYZM_btns">
+    <a class="SYZM_btn" href="../../index.html">← 返回课程目录</a>
+    <a class="SYZM_btn SYZM_plain" href="../../index.html">根目录首页</a>
+  </div>
+
+  <footer class="SYZM_foot">
+    <span>客服训练 · 五页汇报</span>
+    <span>邵玉紫檬 · 24002120416 · 2026-11-25</span>
+  </footer>
+
+</div>
+</body>
+</html>
