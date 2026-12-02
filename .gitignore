@@ -2,7 +2,7 @@
 .gitee_token
 
 # Swiper 官方 npm 包（仅供本地查阅示例，体积大不入库）
-swiper/
+/swiper/
 
 # 本地临时备份页面
 index1.html

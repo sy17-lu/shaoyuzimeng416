@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Swiper 课堂操作任务 · 大国重器光影展 · 补全 JS</title>
-<!-- Swiper 官方组件库已通过 CDN 引入好，学生只需在底部 <script> 中写初始化代码 -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Swiper 官方组件库已本地化引入（cdn/swiper/），学生只需在底部 <script> 中写初始化代码 -->
+<link rel="stylesheet" href="cdn/swiper/swiper-bundle.min.css">
+<script src="cdn/swiper/swiper-bundle.min.js"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f6f8fc;color:#1f2937}
@@ -131,7 +131,7 @@
 
   <div class="wy-rule">
     <b>📋 任务说明（先读再动手）：</b><br>
-    ① Swiper 组件库已通过 CDN 引入（页面第 8、9 行），<b>不需要</b>再写引入代码；<br>
+    ① Swiper 组件库已本地化引入（页面第 8、9 行，文件在本目录 <code>cdn/swiper/</code>），<b>不需要</b>再写引入代码；<br>
     ② 每个"演示台"下面的绿色卡片就是该任务的要求，JS 代码统一写在页面最底部的 <code>&lt;script&gt;</code> 区域内；<br>
     ③ 每完成一个任务就<b>刷新页面验证</b>：能拖、能点、会自己翻，才算通过；<br>
     ④ 控制台（F12）报错是你要最好的朋友——先读报错，再改代码。
@@ -337,7 +337,7 @@
     </div>
   </div>
 
-  <div class="wy-back"><a href="lusyzm/index.html">← 返回课堂实践中心</a>　<a href="swiper-lesson.html">查看教师讲解版 →</a></div>
+  <div class="wy-back"><a href="lusyzm/index.html">← 返回课堂实践中心</a></div>
 
   <footer>Swiper 课堂操作任务 · 大国重器光影展（学生版） · 高级网页设计 · 2026-2027-1</footer>
 </div>
@@ -374,6 +374,7 @@ var swiper = new Swiper("#wySw2", {
   // ── 任务 3：初始化 #wySw3，循环 + 2.6 秒自动翻页 + 拖动后不停 + 圆点 ──
   // TODO: 在这里写你的代码
   var swiper = new Swiper("#wySw3", {
+      loop: true,
       autoplay: {
         delay: 2600,
         disableOnInteraction: false,
