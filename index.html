@@ -1,173 +1,452 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Index · Iconfont Showcase</title>
-<link rel="stylesheet" href="cdn/fonts/fonts.css">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --syzm-bg: #F2EFE8;
-    --syzm-text: #1A1A2E;
-    --syzm-muted: #6B6B7A;
-    --syzm-accent: #D90429;
-    --syzm-outline: 1px solid #1A1A2E;
-  }
-  html { font-size: 16px; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--syzm-bg);
-    color: var(--syzm-text);
-    min-height: 100vh;
-    padding: 0 40px;
-    display: flex;
-    flex-direction: column;
-  }
-  .syzm_topbar {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 28px 0 12px; border-bottom: var(--syzm-outline);
-  }
-  .syzm_topbar_num {
-    font-family: 'Fraunces', serif; font-size: 0.95rem;
-    letter-spacing: 0.12em; color: var(--syzm-accent); font-weight: 600;
-  }
-  .syzm_topbar_brand {
-    font-family: 'Fraunces', serif; font-size: 0.95rem; font-weight: 500;
-  }
-  .syzm_main {
-    flex: 1; display: flex; flex-direction: column;
-    justify-content: center; padding: 60px 0;
-  }
-  .syzm_label {
-    font-size: 0.82rem; letter-spacing: 0.18em;
-    text-transform: uppercase; color: var(--syzm-muted); font-weight: 500;
-  }
-  .syzm_title {
-    font-family: 'Fraunces', serif;
-    font-size: clamp(3.5rem, 9vw, 7rem);
-    font-weight: 300; line-height: 0.92;
-    letter-spacing: -0.03em; margin: 16px 0 48px;
-  }
-  .syzm_title em {
-    font-style: italic; font-weight: 600; color: var(--syzm-accent);
-  }
-  .syzm_links {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 24px; max-width: 900px;
-  }
-  .syzm_link_card {
-    display: block; padding: 40px 32px;
-    border: var(--syzm-outline); text-decoration: none;
-    color: var(--syzm-text); background: transparent;
-    transition: background 0.3s ease, color 0.3s ease, transform 0.25s ease;
-  }
-  .syzm_link_card:hover {
-    background: var(--syzm-accent); color: var(--syzm-bg); transform: translateY(-4px);
-  }
-  .syzm_link_num {
-    font-family: 'Fraunces', serif; font-size: 1.3rem;
-    color: var(--syzm-accent); font-weight: 600; letter-spacing: 0.08em;
-    display: block; margin-bottom: 16px;
-  }
-  .syzm_link_card:hover .syzm_link_num { color: var(--syzm-bg); }
-  .syzm_link_title {
-    font-family: 'Fraunces', serif; font-size: 2rem;
-    font-weight: 400; letter-spacing: -0.01em; line-height: 1.2;
-  }
-  .syzm_link_desc {
-    margin-top: 12px; color: var(--syzm-muted); font-size: 0.92rem;
-  }
-  .syzm_link_card:hover .syzm_link_desc { color: rgba(242, 239, 232, 0.75); }
-  .syzm_footer {
-    padding: 32px 0 40px; border-top: var(--syzm-outline);
-    font-family: 'Fraunces', serif; font-size: 0.9rem; color: var(--syzm-muted);
-  }
-  @media (max-width: 600px) {
-    body { padding: 0 20px; }
-    .syzm_main { padding: 40px 0; }
-    .syzm_link_card { padding: 28px 24px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邵玉的《高级网页设计》课堂实践</title>
+  <style>
+    :root {
+      --bg: #f3f7ff;
+      --panel: rgba(255, 255, 255, 0.88);
+      --panel-strong: #ffffff;
+      --primary: #1f5eff;
+      --primary-dark: #163dbb;
+      --secondary: #6d47d9;
+      --accent: #ffb703;
+      --text: #1d2a39;
+      --muted: #5f6c7b;
+      --border: rgba(31, 94, 255, 0.12);
+      --shadow: 0 18px 40px rgba(31, 94, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(109, 71, 217, 0.18), transparent 32%),
+        radial-gradient(circle at top right, rgba(31, 94, 255, 0.18), transparent 28%),
+        linear-gradient(135deg, #eef5ff 0%, #f7f9ff 52%, #eef3ff 100%);
+    }
+
+    .page-shell {
+      width: min(1100px, calc(100% - 32px));
+      margin: 40px auto;
+      padding: 24px 0 40px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(31, 94, 255, 0.96), rgba(109, 71, 217, 0.94));
+      color: #fff;
+      border-radius: 24px;
+      padding: 48px 36px 42px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.2;
+      letter-spacing: 0.04em;
+    }
+
+    .subtitle {
+      margin: 18px 0 0;
+      max-width: 680px;
+      font-size: 1.04rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .catalog,
+    .links,
+    .prompt-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(35, 48, 80, 0.06);
+      padding: 26px 28px;
+      margin-top: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 1.7rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    .module-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .module-list li {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(233,240,255,0.9));
+      border: 1px solid rgba(31, 94, 255, 0.08);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .module-list li:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(31, 94, 255, 0.1);
+    }
+
+    .module-list a {
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .module-list span {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.96rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .web-card {
+      display: block;
+      text-decoration: none;
+      padding: 20px 18px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
+      border: 1px solid rgba(31, 94, 255, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      color: var(--text);
+    }
+
+    .web-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(31, 94, 255, 0.12);
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(31, 94, 255, 0.08);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .web-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .web-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+
+    .prompt-box {
+      background: linear-gradient(135deg, rgba(255, 183, 3, 0.14), rgba(109, 71, 217, 0.08));
+      border-color: rgba(255, 183, 3, 0.2);
+    }
+
+    .prompt-box p {
+      margin: 0;
+      line-height: 1.9;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 10px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 680px) {
+      .page-shell {
+        width: min(100% - 20px, 1100px);
+        margin-top: 18px;
+      }
+
+      .hero,
+      .catalog,
+      .links,
+      .prompt-box {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      h2 {
+        font-size: 1.35rem;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="tag">邵玉 · 高级网页设计</div>
+      <h1>高级网页设计课堂实践</h1>
+      <p class="subtitle">
+        这是一个用于记录课程学习过程与网页练习成果的首页，涵盖基础布局、字体图标、页面美化与交互体验等内容，持续更新并扩展课堂模块。
+      </p>
+    </header>
 
-<header class="syzm_topbar">
-  <span class="syzm_topbar_num">index</span>
-  <span class="syzm_topbar_brand">iconfont showcase</span>
-</header>
+    <nav class="catalog" aria-label="课堂目录">
+      <h2>课堂目录</h2>
+      <ul class="module-list">
+        <li>
+          <a href="lusyzm/flex.html">Flex复习</a>
+          <span>包括布局练习、导航组件与响应式页面的基础训练。</span>
+        </li>
+        <li>
+          <a href="lusyzm/web/font/demo_index.html">字体图标</a>
+          <span>使用 iconfont 图标资源展示字体图标与 SVG 图标应用方式。</span>
+        </li>
+        <li>
+          <a href="lusyzm/10.10.html">JavaScript练习</a>
+          <span>包含数字类型、运算符、函数与对象等课堂练习。</span>
+        </li>
+        <li>
+          <a href="./news-tabs.html">新闻 Tab 选项卡</a>
+          <span>国内 / 省内 / 国际 / 最热四个选项卡，逻辑封装在 js/SYZM_tabs.js 中可复用。</span>
+        </li>
+        <li>
+          <a href="./rank-tabs.html">新闻排行组件</a>
+          <span>点击排行与评论排行双选项卡，按设计稿一比一还原。</span>
+        </li>
+        <li>
+          <a href="./swiper-task.html">Swiper 轮播</a>
+          <span>四个演示台练习初始化、分页箭头、自动播放与六种切换效果，并附 keyboard 键盘控制实测。</span>
+        </li>
+        <li>
+          <a href="./swiper-prompts.html">AI 提示词记录</a>
+          <span>任务一提示词两轮迭代、creative 电影墙、第六件展品生图与 keyboard 能力的提示词与成果截图。</span>
+        </li>
+        <li>
+          <a href="./touch-tasks.html">任务 · 触摸事件</a>
+          <span>移动端四项任务入口：事件探针、左右滑动卡片、双指缩放查看器、摇一摇抽菜谱。</span>
+        </li>
+        <li>
+          <a href="lusyzm/kefu-report/index.html">客服训练</a>
+          <span>五个客服页面的成果汇报：AI 聊天、语音识别、在线客服、知识库问答、图像识别。</span>
+        </li>
+      </ul>
+    </nav>
 
-<main class="syzm_main">
-  <div class="syzm_label">Two approaches, one subject</div>
-  <h1 class="syzm_title">An <em>Icon</em> Reader</h1>
+    <section class="links" aria-label="网页导航">
+      <h2>网页速览</h2>
+      <div class="card-grid">
+        <a class="web-card" href="lusyzm/web/9.9.html">
+          <div class="card-tag">SVG图标</div>
+          <h3>9.9.html</h3>
+          <p>SVG 图标与底部导航交互练习（web 目录内副本）。</p>
+        </a>
 
-  <div class="syzm_links">
-    <a class="syzm_link_card" href="iconfont-1.html">
-      <span class="syzm_link_num">01</span>
-      <div class="syzm_link_title">Font Awesome</div>
-      <div class="syzm_link_desc">Font-based icons rendered via CSS classes — a gallery wall of glyphs.</div>
-    </a>
-    <a class="syzm_link_card" href="iconfont-2.html">
-      <span class="syzm_link_num">02</span>
-      <div class="syzm_link_title">Lucide</div>
-      <div class="syzm_link_desc">Inline SVG icons rendered via lucide.js — an editorial spread of marks.</div>
-    </a>
-    <a class="syzm_link_card" href="news-tabs.html">
-      <span class="syzm_link_num">03</span>
-      <div class="syzm_link_title">News Tabs</div>
-      <div class="syzm_link_desc">A reusable tab component in js/SYZM_tabs.js — domestic, provincial, international, trending.</div>
-    </a>
-    <a class="syzm_link_card" href="rank-tabs.html">
-      <span class="syzm_link_num">04</span>
-      <div class="syzm_link_title">Rank Tabs</div>
-      <div class="syzm_link_desc">Pixel-matching rebuild of the click / comment ranking widget — js/SYZM_rank_tabs.js.</div>
-    </a>
-    <a class="syzm_link_card" href="poems.html">
-      <span class="syzm_link_num">05</span>
-      <div class="syzm_link_title">Poems</div>
-      <div class="syzm_link_desc">Image-over-text poem cards from two APIs on port 3004, with keyword search and title-length sorting — run node db/server.js first.</div>
-    </a>
-    <a class="syzm_link_card" href="touch-probe.html">
-      <span class="syzm_link_num">06</span>
-      <div class="syzm_link_title">Touch Probe</div>
-      <div class="syzm_link_desc">Live touch-event probe: five gestures logged in order, with auto-drawn finger path and a measured result table.</div>
-    </a>
-    <a class="syzm_link_card" href="mobile-gesture.html">
-      <span class="syzm_link_num">07</span>
-      <div class="syzm_link_title">Mobile Gesture</div>
-      <div class="syzm_link_desc">Swipeable dish cards: 40px threshold, 0.3s transition, 300ms cooldown and edge hints — built for touch screens.</div>
-    </a>
-    <a class="syzm_link_card" href="mobile-zoom.html">
-      <span class="syzm_link_num">08</span>
-      <div class="syzm_link_title">Mobile Zoom</div>
-      <div class="syzm_link_desc">Pinch-to-zoom viewer (1×–4×) anchored on the two-finger midpoint, double-tap 1×/2× toggle, drag with edge clamping.</div>
-    </a>
-    <a class="syzm_link_card" href="mobile-sensor.html">
-      <span class="syzm_link_num">09</span>
-      <div class="syzm_link_title">Shake to Draw</div>
-      <div class="syzm_link_desc">Shake your phone to draw today's dish — devicemotion threshold with 1.5s cooldown, iOS permission flow and a tap fallback.</div>
-    </a>
-    <a class="syzm_link_card" href="touch-tasks.html">
-      <span class="syzm_link_num">10</span>
-      <div class="syzm_link_title">任务 · 触摸事件</div>
-      <div class="syzm_link_desc">移动端四项任务汇总入口：事件探针、手势卡片、图片查看器、摇一摇抽菜谱。</div>
-    </a>
-    <a class="syzm_link_card" href="swiper-task.html">
-      <span class="syzm_link_num">11</span>
-      <div class="syzm_link_title">Swiper Task</div>
-      <div class="syzm_link_desc">Four swiper demos — init, pagination, autoplay, six effects — plus prompt records and keyboard control.</div>
-    </a>
-    <a class="syzm_link_card" href="swiper-prompts.html">
-      <span class="syzm_link_num">12</span>
-      <div class="syzm_link_title">Prompt Log</div>
-      <div class="syzm_link_desc">Every prompt written for the Swiper tasks: two-round iteration, creative effect, image generation, keyboard probe.</div>
-    </a>
+        <a class="web-card" href="lusyzm/9.9.html">
+          <div class="card-tag">SVG图标</div>
+          <h3>9.9.html · 主目录版</h3>
+          <p>SVG 图标与底部导航交互练习，课程主目录中的版本。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/9.23.html">
+          <div class="card-tag">JavaScript基础</div>
+          <h3>9.23.html</h3>
+          <p>数字类型、运算符与基础语法练习。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/9.30.html">
+          <div class="card-tag">JavaScript对象</div>
+          <h3>9.30.html</h3>
+          <p>JavaScript 对象属性、方法与引用类型练习。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/10.9.html">
+          <div class="card-tag">JavaScript对象</div>
+          <h3>10.9.html</h3>
+          <p>个人明信片对象与年级升级方法练习。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/10.10.html">
+          <div class="card-tag">JavaScript函数</div>
+          <h3>10.10.html</h3>
+          <p>猜数游戏与函数练习。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/10.14.html">
+          <div class="card-tag">JavaScript</div>
+          <h3>10.14.html</h3>
+          <p>课堂练习：数组与循环综合运用。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/10.14.2.html">
+          <div class="card-tag">JavaScript</div>
+          <h3>10.14.2.html</h3>
+          <p>课堂练习：函数封装与事件绑定进阶。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/10.16.html">
+          <div class="card-tag">JavaScript</div>
+          <h3>10.16.html</h3>
+          <p>课堂练习：对象与数组结合的页面交互。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/flex.html">
+          <div class="card-tag">布局练习</div>
+          <h3>flex.html</h3>
+          <p>Flex 布局复习与页面组件实践。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/web/font/demo_index.html">
+          <div class="card-tag">字体图标</div>
+          <h3>font/demo_index.html</h3>
+          <p>字体图标展示页面，结合 iconfont 字体资源进行兼容与视觉呈现。</p>
+        </a>
+
+        <a class="web-card" href="./news-tabs.html">
+          <div class="card-tag">选项卡</div>
+          <h3>news-tabs.html</h3>
+          <p>新闻分类选项卡，四个页签可复用，逻辑在 js/SYZM_tabs.js。</p>
+        </a>
+
+        <a class="web-card" href="./rank-tabs.html">
+          <div class="card-tag">组件还原</div>
+          <h3>rank-tabs.html</h3>
+          <p>点击排行 / 评论排行组件，按设计稿一比一还原。</p>
+        </a>
+
+        <a class="web-card" href="./swiper-task.html">
+          <div class="card-tag">轮播</div>
+          <h3>swiper-task.html</h3>
+          <p>Swiper 四个演示台：初始化、分页箭头、自动播放与六种切换效果。</p>
+        </a>
+
+        <a class="web-card" href="./swiper-prompts.html">
+          <div class="card-tag">AI 协作</div>
+          <h3>swiper-prompts.html</h3>
+          <p>写给 AI 的提示词记录：两轮迭代、creative 电影墙、生图提示词与 keyboard 实测截图。</p>
+        </a>
+
+        <a class="web-card" href="./touch-tasks.html">
+          <div class="card-tag">移动端</div>
+          <h3>任务 · 触摸事件</h3>
+          <p>四项移动端任务入口：事件探针、左右滑动美食卡片、双指缩放图片查看器、摇一摇抽菜谱。</p>
+        </a>
+
+        <a class="web-card" href="lusyzm/kefu-report/index.html">
+          <div class="card-tag">AI 应用</div>
+          <h3>客服训练</h3>
+          <p>五个页面融成一页汇报：聊天、语音识别、在线客服、知识库问答、图像识别，含接口与模型一览。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="links" aria-label="其他练习">
+      <h2>其他练习</h2>
+      <div class="card-grid">
+        <a class="web-card" href="./iconfont-1.html">
+          <div class="card-tag">字体图标</div>
+          <h3>iconfont-1.html</h3>
+          <p>Font Awesome 字体图标展示，本地化字体文件，零外链。</p>
+        </a>
+        <a class="web-card" href="./iconfont-2.html">
+          <div class="card-tag">SVG 图标</div>
+          <h3>iconfont-2.html</h3>
+          <p>Lucide 内联 SVG 图标展示，使用本地 lucide.min.js 渲染。</p>
+        </a>
+        <a class="web-card" href="./poems.html">
+          <div class="card-tag">数据接口</div>
+          <h3>poems.html</h3>
+          <p>上图下文的诗词卡片，数据来自本地 3004 端口的 db.json 接口。</p>
+        </a>
+        <a class="web-card" href="./touch-probe.html">
+          <div class="card-tag">移动端</div>
+          <h3>touch-probe.html</h3>
+          <p>触摸事件探针：五种手势的事件顺序、触点轨迹与实测记录表。</p>
+        </a>
+        <a class="web-card" href="./mobile-gesture.html">
+          <div class="card-tag">移动端</div>
+          <h3>mobile-gesture.html</h3>
+          <p>左右滑动切换美食卡片：40px 阈值、300ms 冷却与边界提示。</p>
+        </a>
+        <a class="web-card" href="./mobile-zoom.html">
+          <div class="card-tag">移动端</div>
+          <h3>mobile-zoom.html</h3>
+          <p>双指缩放查看器：1×–4× 以两指中点锚定，双击切换、拖动夹边界。</p>
+        </a>
+        <a class="web-card" href="./mobile-sensor.html">
+          <div class="card-tag">移动端</div>
+          <h3>mobile-sensor.html</h3>
+          <p>摇一摇抽今日菜谱：加速度阈值、1.5 秒冷却与 iOS 授权流程。</p>
+        </a>
+      </div>
+    </section>
+
+    <aside class="prompt-box" aria-label="本提示词">
+      <h2>本提示词</h2>
+      <p>
+        创建一个新页面，包括本目录下的所有网页的超链接，使用原生代码，不使用cdn，新页面名称为index.html，主题为邵玉的《高级网页设计》课堂实践，美化页面，课堂目录中包含flex复习、字体图标、其余模块后续在增加。页面中包括本提示词。
+      </p>
+    </aside>
+
+    <footer>
+      高级网页设计课程实践 · 课堂目录与学习成果展示
+    </footer>
   </div>
-</main>
-
-<footer class="syzm_footer">
-  built with care · local assets in cdn/
-</footer>
-
 </body>
 </html>
