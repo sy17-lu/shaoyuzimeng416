@@ -589,6 +589,43 @@ const syzmApi = {
         return syzmOk(null, '删除成功');
     },
 
+    /** GET /api/admin/orders 后台订单列表（需管理员） */
+    async adminListOrders(kw) {
+        if (!syzmAuth.isAdmin()) {
+            return syzmFail(401, '未登录或登录已过期');
+        }
+        const db = await syzmDb.load();
+        const keyword = String(kw || '').trim().toLowerCase();
+        const list = db.orders.filter(function (item) {
+            return !keyword
+                || item.orderNo.toLowerCase().indexOf(keyword) > -1
+                || item.showName.toLowerCase().indexOf(keyword) > -1
+                || item.username.toLowerCase().indexOf(keyword) > -1;
+        }).slice().reverse();
+        return syzmOk({ list: list });
+    },
+
+    /** PUT /api/admin/orders/:id/status 修改订单状态（需管理员） */
+    async adminUpdateOrderStatus(id, status) {
+        if (!syzmAuth.isAdmin()) {
+            return syzmFail(401, '未登录或登录已过期');
+        }
+        const db = await syzmDb.load();
+        const allowed = ['待付款', '已支付', '已完成', '已取消'];
+        if (allowed.indexOf(status) < 0) {
+            return syzmFail(1005, '非法的订单状态');
+        }
+        const index = db.orders.findIndex(function (item) {
+            return item.id === Number(id);
+        });
+        if (index < 0) {
+            return syzmFail(404, '订单不存在');
+        }
+        db.orders[index].status = status;
+        syzmDb.save(db);
+        return syzmOk(null, '订单状态已更新');
+    },
+
     async adminResetData() {
         if (!syzmAuth.isAdmin()) {
             return syzmFail(401, '未登录或登录已过期');

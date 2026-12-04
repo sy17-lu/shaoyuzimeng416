@@ -1994,3 +1994,238 @@ ol {
         right: 10px;
     }
 }
+
+/* ---------- 25. PC 端管理后台（.syzm-pc 前缀，与移动端页面隔离） ---------- */
+.syzm-pc-body {
+    margin: 0;
+    background: #f0f2f5;
+    color: #030B1A;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.syzm-pc {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 侧边栏 */
+.syzm-pc__sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #001529;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.syzm-pc__logo {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.syzm-pc__menu {
+    flex: 1;
+    padding: 8px 0;
+    overflow-y: auto;
+}
+
+.syzm-pc__menu-item {
+    display: block;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.syzm-pc__menu-item:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.syzm-pc__menu-item.is-active {
+    color: #fff;
+    background: #ff4d4f;
+    border-left-color: #fff;
+}
+
+.syzm-pc__sidebar-foot {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 0;
+}
+
+/* 主区 */
+.syzm-pc__main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.syzm-pc__topbar {
+    height: 56px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.syzm-pc__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.syzm-pc__user {
+    font-size: 13px;
+    color: #444B5B;
+}
+
+.syzm-pc__content {
+    flex: 1;
+    padding: 20px 24px;
+    overflow: auto;
+}
+
+.syzm-pc__content .syzm-panel {
+    display: none;
+}
+
+.syzm-pc__content .syzm-panel.is-active {
+    display: block;
+}
+
+/* PC 下统计卡片：4 列网格，各自成卡片 */
+.syzm-pc .syzm-stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 0 0 16px;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.syzm-pc .syzm-stat {
+    flex: none;
+    text-align: left;
+    border-right: none;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.06);
+    padding: 18px 20px;
+}
+
+.syzm-pc .syzm-stat strong {
+    font-size: 26px;
+}
+
+.syzm-pc .syzm-stat span {
+    font-size: 13px;
+    color: #8B93A5;
+}
+
+/* PC 下图表区：两列 */
+.syzm-pc .syzm-dash {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.syzm-pc .syzm-dash__card {
+    padding: 18px 20px;
+}
+
+.syzm-pc .syzm-dash__card canvas {
+    height: 240px;
+}
+
+/* PC 下工具栏与表格 */
+.syzm-pc .syzm-admin-tools {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 0 0 16px;
+}
+
+.syzm-pc .syzm-admin-tools .syzm-input {
+    max-width: 320px;
+}
+
+.syzm-pc .syzm-table-wrap {
+    margin: 0 0 16px;
+    border-radius: 8px;
+}
+
+.syzm-pc .syzm-table {
+    font-size: 13px;
+}
+
+.syzm-pc .syzm-table th,
+.syzm-pc .syzm-table td {
+    padding: 12px 14px;
+}
+
+.syzm-pc .syzm-pager {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 16px 0;
+}
+
+/* PC 下弹窗更宽 */
+.syzm-pc .syzm-modal__panel {
+    max-width: 520px;
+    width: 90%;
+}
+
+/* 窄屏退化：侧边栏收窄，统计卡变 2 列，图表变 1 列 */
+@media (max-width: 760px) {
+    .syzm-pc__sidebar {
+        width: 64px;
+    }
+
+    .syzm-pc__logo {
+        font-size: 0;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .syzm-pc__logo::after {
+        content: "大麦";
+        font-size: 14px;
+    }
+
+    .syzm-pc__menu-item {
+        padding: 12px 0;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .syzm-pc .syzm-stat-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .syzm-pc .syzm-dash {
+        grid-template-columns: 1fr;
+    }
+}

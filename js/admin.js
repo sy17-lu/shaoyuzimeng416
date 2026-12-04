@@ -27,6 +27,8 @@ function syzmAdminGuard() {
 function syzmBindAdminTabs() {
     const tabs = document.querySelectorAll('[data-syzm-tab]');
     const panels = document.querySelectorAll('[data-syzm-panel]');
+    const titleMap = { dash: '仪表盘', shows: '演出管理', categories: '分类管理', orders: '订单管理', users: '用户管理' };
+    const titleEl = document.getElementById('syzmPageTitle');
     tabs.forEach(function (tab) {
         tab.addEventListener('click', function () {
             const name = tab.getAttribute('data-syzm-tab');
@@ -36,6 +38,9 @@ function syzmBindAdminTabs() {
             panels.forEach(function (panel) {
                 panel.classList.toggle('is-active', panel.getAttribute('data-syzm-panel') === name);
             });
+            if (titleEl && titleMap[name]) {
+                titleEl.textContent = titleMap[name];
+            }
         });
     });
 }
@@ -502,10 +507,57 @@ function syzmBindUserForm() {
     });
 }
 
+/* ---------- 订单管理 ---------- */
+async function syzmLoadOrders() {
+    const tbody = document.getElementById('syzmOrderTable');
+    if (!tbody) {
+        return;
+    }
+    const keyword = document.getElementById('syzmOrderSearch').value.trim();
+    tbody.innerHTML = '<tr><td colspan="9">加载中</td></tr>';
+    const result = await syzmApi.adminListOrders(keyword);
+    if (result.code !== 0) {
+        tbody.innerHTML = '<tr><td colspan="9">' + syzmEscape(result.message) + '</td></tr>';
+        return;
+    }
+    const list = result.data.list;
+    const statusOptions = ['待付款', '已支付', '已完成', '已取消'];
+    tbody.innerHTML = list.length ? list.map(function (order) {
+        const options = statusOptions.map(function (s) {
+            return '<option value="' + s + '"' + (order.status === s ? ' selected' : '') + '>' + s + '</option>';
+        }).join('');
+        return ''
+            + '<tr>'
+            + '  <td>' + syzmEscape(order.orderNo) + '</td>'
+            + '  <td title="' + syzmEscape(order.showName) + '">' + syzmEscape(order.showName) + '</td>'
+            + '  <td>' + syzmEscape(order.username) + '</td>'
+            + '  <td>' + syzmMoney(order.unitPrice) + '</td>'
+            + '  <td>' + order.quantity + '</td>'
+            + '  <td>' + syzmMoney(order.totalAmount) + '</td>'
+            + '  <td><select class="syzm-input syzm-order-status" data-syzm-order-id="' + order.id + '" style="padding:4px 8px;width:auto">' + options + '</select></td>'
+            + '  <td>' + syzmEscape(order.createdAt) + '</td>'
+            + '  <td><span class="syzm-link" onclick="syzmLoadOrders()">刷新</span></td>'
+            + '</tr>';
+    }).join('') : '<tr><td colspan="9">暂无订单</td></tr>';
+
+    tbody.querySelectorAll('.syzm-order-status').forEach(function (select) {
+        select.addEventListener('change', async function () {
+            const id = select.getAttribute('data-syzm-order-id');
+            const res = await syzmApi.adminUpdateOrderStatus(id, select.value);
+            syzmToast(res.message);
+        });
+    });
+}
+
 /* ---------- 初始化 ---------- */
 document.addEventListener('DOMContentLoaded', async function () {
     if (!syzmAdminGuard()) {
         return;
+    }
+    const currentUser = syzmAuth.getUser() || {};
+    const adminUserEl = document.getElementById('syzmAdminUser');
+    if (adminUserEl) {
+        adminUserEl.textContent = (currentUser.nickname || currentUser.username || '管理员') + ' · 管理员';
     }
     document.getElementById('syzmAdminLogout').addEventListener('click', function () {
         syzmAuth.clear();
@@ -524,6 +576,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         clearTimeout(syzmAdminState.timer);
         syzmAdminState.timer = setTimeout(syzmLoadUsers, 300);
     });
+    document.getElementById('syzmOrderSearch').addEventListener('input', function () {
+        clearTimeout(syzmAdminState.timer);
+        syzmAdminState.timer = setTimeout(syzmLoadOrders, 300);
+    });
     document.getElementById('syzmResetData').addEventListener('click', async function () {
         if (!confirm('恢复后所有新增、修改的数据将被清除，确定继续吗？')) {
             return;
@@ -533,12 +589,14 @@ document.addEventListener('DOMContentLoaded', async function () {
         await syzmLoadDashboard();
         await syzmLoadShows();
         await syzmLoadCategories();
+        await syzmLoadOrders();
         await syzmLoadUsers();
     });
 
     await syzmLoadDashboard();
     await syzmLoadShows();
     await syzmLoadCategories();
+    await syzmLoadOrders();
     await syzmLoadUsers();
     window.addEventListener('resize', function () {
         syzmLoadDashboard();
