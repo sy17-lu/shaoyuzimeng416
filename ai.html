@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<!-- 文件：ai.html　页面：AI 智能选演出　作者：SYZM　学号：24002120416　时间：2026-11-27 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能选演出 · 大麦</title>
+    <link rel="stylesheet" href="css/shaoyuzimeng.css">
+</head>
+<body>
+<div class="syzm-app">
+    <!-- 页头 -->
+    <header class="syzm-pagehead">
+        <a class="syzm-back" href="javascript:;" data-syzm-back>
+            <span>‹ 返回</span>
+        </a>
+        <h1 class="syzm-pagehead__title">AI 智能选演出</h1>
+        <span class="syzm-pagehead__extra" style="visibility:hidden">占位</span>
+    </header>
+
+    <!-- 主体 -->
+    <main class="syzm-main syzm-ai">
+        <!-- 输入区 -->
+        <section class="syzm-ai__card">
+            <label class="syzm-field__label" for="syzmAiInput">描述你想看的演出</label>
+            <textarea class="syzm-input" id="syzmAiInput" rows="3" style="height:auto;padding:10px 12px;line-height:1.6"
+                      placeholder="例如：周末想和朋友看一场轻松的话剧，预算 300 元以内"></textarea>
+            <div class="syzm-chips" style="padding:8px 0">
+                <span class="syzm-chip" data-syzm-ask="周末想和朋友看一场轻松的话剧，预算300元以内">周末看话剧</span>
+                <span class="syzm-chip" data-syzm-ask="适合带孩子去的亲子演出">亲子演出</span>
+                <span class="syzm-chip" data-syzm-ask="想听一场大型演唱会，价格不重要">顶流演唱会</span>
+                <span class="syzm-chip" data-syzm-ask="票价便宜一点的体育比赛">低价体育</span>
+            </div>
+            <button class="syzm-form__submit" type="button" id="syzmAiSubmit" style="margin-top:6px">让 AI 帮我选</button>
+            <p class="syzm-ai__tips">未配置大模型密钥时，将使用本地规则推荐，功能仍可正常演示。</p>
+        </section>
+
+        <!-- 结果区 -->
+        <section class="syzm-ai__card" id="syzmAiResultCard" style="display:none">
+            <div class="syzm-ai__answer" id="syzmAiAnswer"></div>
+            <div id="syzmAiShows"></div>
+        </section>
+
+        <!-- 大模型配置 -->
+        <details class="syzm-ai__card syzm-ai__config" id="syzmAiConfig">
+            <summary>大模型配置（OpenAI 兼容接口）</summary>
+            <div class="syzm-field" style="margin-top:12px">
+                <label class="syzm-field__label" for="syzmAiEndpoint">接口地址</label>
+                <input class="syzm-input" id="syzmAiEndpoint" type="text" placeholder="https://ark.cn-beijing.volces.com/api/v3/chat/completions">
+            </div>
+            <div class="syzm-field">
+                <label class="syzm-field__label" for="syzmAiModel">模型名称</label>
+                <input class="syzm-input" id="syzmAiModel" type="text" placeholder="doubao-seed-1-6">
+            </div>
+            <div class="syzm-field">
+                <label class="syzm-field__label" for="syzmAiKey">API Key</label>
+                <input class="syzm-input" id="syzmAiKey" type="password" placeholder="sk-...">
+            </div>
+            <button class="syzm-btn" type="button" id="syzmAiSaveConfig" style="height:38px;font-size:14px">保存配置</button>
+        </details>
+    </main>
+
+    <!-- 页脚 -->
+    <!-- 底部导航 -->
+    <nav class="syzm-tabbar">
+        <a class="syzm-tabbar__item " href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3.5l9 7V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+            <span>首页</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.8" fill="currentColor" stroke="none"></circle></svg>
+            <span>影院·场馆</span>
+        </a>
+        <a class="syzm-tabbar__item syzm-tabbar__item--vip is-active" href="ai.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3.5v5.5c0 4-2.8 7.2-7.5 8.5-4.7-1.3-7.5-4.5-7.5-8.5V6l7.5-3.5z"></path><path d="M9 8.5l3 4 3-4" stroke-width="2.2" fill="none"></path></svg>
+            <span>大麦 VIP</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.8"></circle></svg>
+            <span>现场</span>
+        </a>
+        <a class="syzm-tabbar__item " href="profile.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><circle cx="8.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="12" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+            <span>我的</span>
+            <span class="syzm-tabbar__dot"></span>
+        </a>
+    </nav>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>

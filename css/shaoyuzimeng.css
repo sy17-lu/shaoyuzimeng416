@@ -1,0 +1,1996 @@
+/* ============================================================
+   文件：css/shaoyuzimeng.css
+   说明：大麦网移动端仿站 · 全站唯一外部样式（1:1 对齐大麦视觉）
+   作者：SYZM　学号：24002120416　时间：2026-11-27
+   命名约定：所有类名以本人姓名拼音首字母 syzm- 开头
+   ============================================================ */
+
+/* ---------- 1. 变量与全局重置（大麦设计 tokens） ---------- */
+:root {
+    --syzm-primary: #FF335C;        /* 品牌主色 / 价格色 / 激活态 */
+    --syzm-primary-dark: #E62B51;
+    --syzm-primary-soft: #FFE9EE;   /* 浅粉底 */
+    --syzm-primary-bg: #FFF0F3;     /* 更浅粉底 */
+    --syzm-pink-line: #FFD9E2;      /* 抢票播报描边 */
+    --syzm-rating: #FF8F3F;         /* 评分橙色 */
+    --syzm-text: #030B1A;           /* 主文字 */
+    --syzm-text-sub: #444B5B;       /* 次要文字 */
+    --syzm-text-light: #8B93A5;     /* 辅助 / 灰色文字 */
+    --syzm-placeholder: #9C9CA5;    /* 搜索占位 */
+    --syzm-disabled: #AAAAAA;
+    --syzm-border: #f0f0f0;         /* 分割线 / 边框 */
+    --syzm-search-bg: #f5f5f5;      /* 搜索框浅灰底 */
+    --syzm-bg: #FFFFFF;             /* 页面背景 */
+    --syzm-card: #FFFFFF;
+    --syzm-radius: 8px;             /* 卡片 / 图片圆角 */
+    --syzm-radius-sm: 3px;          /* 小标签圆角 */
+    --syzm-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --syzm-nav-h: 50px;             /* 底部导航高度 */
+    --syzm-fast: 0.2s ease;
+    --syzm-slow: 0.35s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: var(--syzm-bg);
+    color: var(--syzm-text);
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* ---------- 2. 页面容器 ---------- */
+.syzm-app {
+    max-width: 420px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--syzm-bg);
+    padding-bottom: calc(var(--syzm-nav-h) + 12px);
+    position: relative;
+    overflow-x: hidden;
+}
+
+.syzm-main {
+    padding-bottom: 12px;
+}
+
+/* 详情 / 订单页：底部有固定购买栏，需额外留白 */
+.syzm-app--detail {
+    padding-bottom: calc(var(--syzm-nav-h) + 70px);
+}
+
+/* ---------- 3. 首页顶部栏（城市 + 胶囊搜索 + 右侧图标） ---------- */
+.syzm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 12px;
+    background: #fff;
+    transition: box-shadow var(--syzm-slow);
+}
+
+.syzm-topbar.is-sticky {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.syzm-city {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+    color: #222;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.syzm-city svg {
+    width: 12px;
+    height: 12px;
+    color: #222;
+}
+
+/* 首页：点击跳搜索页的胶囊 */
+.syzm-topbar__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 16px;
+    background: var(--syzm-search-bg);
+    color: var(--syzm-placeholder);
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.syzm-topbar__search svg {
+    width: 15px;
+    height: 15px;
+    color: var(--syzm-text-light);
+    flex-shrink: 0;
+}
+
+.syzm-topbar__icons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.syzm-topbar__icons svg {
+    width: 22px;
+    height: 22px;
+    color: var(--syzm-text);
+    cursor: pointer;
+}
+
+/* 搜索框（搜索页 / 旧结构兼容） */
+.syzm-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.syzm-search__input {
+    flex: 1;
+    height: 34px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 17px;
+    background: var(--syzm-search-bg);
+    color: var(--syzm-text);
+    font-size: 13px;
+    transition: background var(--syzm-fast), box-shadow var(--syzm-fast);
+}
+
+.syzm-search__input::placeholder {
+    color: var(--syzm-placeholder);
+}
+
+.syzm-search__input:focus {
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--syzm-primary);
+}
+
+.syzm-search__btn {
+    flex-shrink: 0;
+    height: 34px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 17px;
+    background: var(--syzm-primary);
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform var(--syzm-fast), background var(--syzm-fast);
+}
+
+.syzm-search__btn:active {
+    transform: scale(0.95);
+    background: var(--syzm-primary-dark);
+}
+
+/* ---------- 4. 二级页页头（返回 + 标题 + 右侧） ---------- */
+.syzm-pagehead {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 10px;
+    background: #fff;
+    border-bottom: 1px solid var(--syzm-border);
+}
+
+.syzm-back {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 54px;
+    font-size: 14px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+    transition: color var(--syzm-fast);
+}
+
+.syzm-back svg {
+    width: 20px;
+    height: 20px;
+    color: var(--syzm-text);
+}
+
+.syzm-back:hover {
+    color: var(--syzm-primary);
+}
+
+.syzm-back img {
+    width: 16px;
+    height: 16px;
+}
+
+.syzm-pagehead__title {
+    flex: 1;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--syzm-text);
+}
+
+.syzm-pagehead__extra {
+    min-width: 54px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+}
+
+.syzm-pagehead__extra svg {
+    width: 22px;
+    height: 22px;
+    color: var(--syzm-text);
+    vertical-align: middle;
+}
+
+/* ---------- 5. 分类入口宫格（2 行 × 4 列） ---------- */
+/* ========= 分类宫格（大麦 2 行 × 5 列 10 个入口，彩色渐变圆角方形图标） ========= */
+.syzm-cats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    row-gap: 14px;
+    column-gap: 0;
+    padding: 18px 10px 14px;
+    background: #fff;
+}
+
+.syzm-cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    text-decoration: none;
+    transition: transform .12s;
+}
+
+.syzm-cat:active { transform: scale(0.92); }
+
+/* 图标容器：圆角方形 + 彩色渐变 */
+.syzm-cat__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+.syzm-cat__icon svg { width: 26px; height: 26px; stroke: #fff; fill: #fff; stroke-width: 1.8; }
+
+.syzm-cat__name {
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+    white-space: nowrap;
+}
+
+/* ---------- 6. 抢票播报站 ---------- */
+.syzm-broadcast {
+    margin: 4px 12px 14px;
+    border: 1px solid var(--syzm-pink-line);
+    border-radius: var(--syzm-radius);
+    background: #fff;
+    overflow: hidden;
+}
+
+.syzm-broadcast__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px 4px;
+}
+
+.syzm-broadcast__title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--syzm-primary);
+}
+
+.syzm-broadcast__title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--syzm-primary);
+}
+
+.syzm-broadcast__arrow {
+    color: var(--syzm-text-light);
+    font-size: 14px;
+}
+
+.syzm-broadcast__body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 12px;
+}
+
+.syzm-broadcast__avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #eee;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px var(--syzm-pink-line);
+}
+
+.syzm-broadcast__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.syzm-broadcast__badge {
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    transform: translateX(-50%);
+    padding: 0 6px;
+    height: 14px;
+    line-height: 14px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #FFC53D, #FF8F3F);
+    color: #fff;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.syzm-broadcast__main {
+    flex: 1;
+    min-width: 0;
+}
+
+.syzm-broadcast__name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--syzm-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.syzm-broadcast__row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.syzm-broadcast__price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--syzm-primary);
+}
+
+.syzm-broadcast__views {
+    font-size: 11px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-broadcast__side {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.syzm-broadcast__opentip {
+    font-size: 11px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-broadcast__countdown {
+    margin-top: 3px;
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--syzm-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: "DIN Alternate", -apple-system, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+/* ---------- 7. 区块标题 ---------- */
+.syzm-sec {
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.syzm-sec__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0 10px;
+}
+
+.syzm-sec__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--syzm-text);
+}
+
+.syzm-sec__more {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 12px;
+    color: var(--syzm-text-light);
+    cursor: pointer;
+}
+
+.syzm-sec__more:hover {
+    color: var(--syzm-primary);
+}
+
+.syzm-cal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 10px;
+    border: 1px solid var(--syzm-border);
+    border-radius: 14px;
+    background: #fff;
+    font-size: 12px;
+    color: var(--syzm-text-sub);
+}
+
+/* ---------- 8. 近期演出：星期 tab + 横向滚动卡片 ---------- */
+.syzm-weekdays {
+    display: flex;
+    gap: 18px;
+    padding: 0 12px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.syzm-weekdays::-webkit-scrollbar {
+    display: none;
+}
+
+.syzm-weekday {
+    flex-shrink: 0;
+    padding: 4px 0;
+    font-size: 14px;
+    color: var(--syzm-text-light);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.syzm-weekday.is-active {
+    color: var(--syzm-primary);
+    font-weight: 700;
+    border-bottom-color: var(--syzm-primary);
+}
+
+.syzm-hscroll {
+    display: flex;
+    gap: 10px;
+    padding: 6px 12px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.syzm-hscroll::-webkit-scrollbar {
+    display: none;
+}
+
+.syzm-hcard {
+    flex: 0 0 auto;
+    width: 100px;
+}
+
+.syzm-hcard__poster {
+    width: 100px;
+    height: 133px;
+    border-radius: var(--syzm-radius);
+    object-fit: cover;
+    background: #eee;
+}
+
+.syzm-hcard__name {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--syzm-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.syzm-hcard__bottom {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.syzm-hcard__price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--syzm-primary);
+}
+
+.syzm-hcard__price span {
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* ---------- 9. 更多演出：sticky 筛选栏 + 竖向卡片列表 ---------- */
+.syzm-filterbar {
+    position: sticky;
+    top: 50px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--syzm-border);
+}
+
+.syzm-filterbar__item {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.syzm-filterbar__item.is-active {
+    color: var(--syzm-primary);
+    font-weight: 600;
+}
+
+.syzm-filterbar__item svg {
+    width: 11px;
+    height: 11px;
+    margin-left: 2px;
+    vertical-align: middle;
+}
+
+.syzm-filterbar__item.is-open {
+    color: var(--syzm-primary);
+}
+
+/* 筛选下拉面板 */
+.syzm-filter-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 39;
+    display: none;
+    padding: 6px 0;
+    background: #fff;
+    border-bottom: 1px solid var(--syzm-border);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+}
+
+.syzm-filter-dropdown.is-open {
+    display: block;
+}
+
+.syzm-filter-dropdown__item {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+}
+
+.syzm-filter-dropdown__item.is-active {
+    color: var(--syzm-primary);
+    font-weight: 600;
+}
+
+.syzm-vlist {
+    padding: 8px 12px 0;
+}
+
+/* 大麦竖向卡片（富信息：评分 / 场馆 / 标签 / 价格） */
+.syzm-vcard {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--syzm-border);
+    background: #fff;
+}
+
+.syzm-vcard:last-child {
+    border-bottom: none;
+}
+
+.syzm-vcard__poster {
+    position: relative;
+    flex-shrink: 0;
+    width: 86px;
+    height: 115px;
+    border-radius: var(--syzm-radius);
+    overflow: hidden;
+    background: #eee;
+}
+
+.syzm-vcard__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.syzm-vcard__cat {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 1px 5px;
+    border-radius: var(--syzm-radius-sm);
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 10px;
+}
+
+.syzm-vcard__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.syzm-vcard__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.syzm-vcard__name {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--syzm-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.syzm-vcard__price {
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--syzm-primary);
+    white-space: nowrap;
+}
+
+.syzm-vcard__price span {
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.syzm-vcard__rating {
+    margin-top: 3px;
+    font-size: 12px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-vcard__rating em {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--syzm-rating);
+    margin-left: 2px;
+}
+
+.syzm-vcard__date {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--syzm-text-sub);
+}
+
+.syzm-vcard__venue {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--syzm-text-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.syzm-vcard__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.syzm-vtag {
+    padding: 1px 5px;
+    border-radius: var(--syzm-radius-sm);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.syzm-vtag--pink {
+    background: var(--syzm-primary);
+    color: #fff;
+}
+
+.syzm-vtag--soft {
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+}
+
+.syzm-vtag--line {
+    border: 1px solid var(--syzm-border);
+    color: var(--syzm-text-light);
+    background: #fff;
+}
+
+/* ---------- 10. 通用筛选 chips / 分页（次级页兼容） ---------- */
+.syzm-chips {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex-wrap: wrap;
+}
+
+.syzm-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.syzm-chip {
+    flex: 0 0 auto;
+    padding: 5px 14px;
+    border: 1px solid var(--syzm-border);
+    border-radius: 14px;
+    background: #fff;
+    color: var(--syzm-text-sub);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all var(--syzm-fast);
+}
+
+.syzm-chip.is-active {
+    border-color: var(--syzm-primary);
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+}
+
+.syzm-pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 0 4px;
+    flex-wrap: wrap;
+}
+
+.syzm-pager button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--syzm-border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+    transition: all var(--syzm-fast);
+}
+
+.syzm-pager button.is-active,
+.syzm-pager button:hover:not(:disabled) {
+    border-color: var(--syzm-primary);
+    color: var(--syzm-primary);
+}
+
+.syzm-pager button:disabled {
+    color: var(--syzm-disabled);
+    cursor: not-allowed;
+}
+
+.syzm-pager__info {
+    font-size: 12px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-loadmore {
+    display: block;
+    width: 100%;
+    height: 38px;
+    margin: 10px 0;
+    border: 1px solid var(--syzm-border);
+    border-radius: 19px;
+    background: #fff;
+    color: var(--syzm-text-sub);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.syzm-loadmore:active {
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+}
+
+/* ---------- 11. 详情页 ---------- */
+.syzm-pagehead--overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: transparent;
+    border-bottom: none;
+    z-index: 55;
+}
+
+.syzm-pagehead--overlay .syzm-back svg,
+.syzm-pagehead--overlay .syzm-pagehead__extra svg {
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
+#syzmFavBtn {
+    cursor: pointer;
+    display: inline-flex;
+}
+
+#syzmFavBtn.is-active svg {
+    fill: var(--syzm-primary);
+    stroke: var(--syzm-primary);
+}
+
+#syzmShareBtn {
+    cursor: pointer;
+    display: inline-flex;
+}
+
+/* 详情页顶部为悬浮透明页头，tab 不吸顶以免重叠 */
+.syzm-app--detail .syzm-tabs {
+    position: static;
+}
+
+.syzm-detail__poster {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.syzm-detail__info {
+    margin: -16px 12px 0;
+    padding: 14px;
+    background: var(--syzm-card);
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+    position: relative;
+}
+
+.syzm-detail__name {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--syzm-text);
+}
+
+.syzm-detail__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.syzm-detail__price {
+    margin-top: 10px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--syzm-primary);
+}
+
+.syzm-detail__price span {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.syzm-detail__meta {
+    margin-top: 10px;
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+}
+
+.syzm-detail__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.syzm-detail__row svg {
+    width: 14px;
+    height: 14px;
+    color: var(--syzm-text-light);
+    flex-shrink: 0;
+}
+
+.syzm-detail__row span {
+    color: var(--syzm-text);
+}
+
+.syzm-block {
+    margin: 10px 12px;
+    padding: 14px;
+    background: var(--syzm-card);
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+}
+
+.syzm-block__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--syzm-text);
+}
+
+.syzm-block__title::before {
+    content: "";
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--syzm-primary);
+}
+
+.syzm-block__text {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--syzm-text-sub);
+    white-space: pre-wrap;
+}
+
+.syzm-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.syzm-option {
+    padding: 7px 13px;
+    border: 1px solid var(--syzm-border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+    transition: all var(--syzm-fast);
+}
+
+.syzm-option:hover {
+    border-color: var(--syzm-primary);
+}
+
+.syzm-option.is-active {
+    border-color: var(--syzm-primary);
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+    font-weight: 600;
+}
+
+/* ---------- 12. 固定底栏与按钮 ---------- */
+.syzm-bottombar {
+    position: fixed;
+    bottom: var(--syzm-nav-h);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    padding: 8px 12px;
+    background: #fff;
+    border-top: 1px solid var(--syzm-border);
+}
+
+.syzm-btn {
+    flex: 1;
+    height: 42px;
+    border: none;
+    border-radius: 21px;
+    background: var(--syzm-primary);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--syzm-fast), background var(--syzm-fast);
+}
+
+.syzm-btn:hover {
+    background: var(--syzm-primary-dark);
+}
+
+.syzm-btn:active {
+    transform: scale(0.97);
+}
+
+.syzm-btn:disabled {
+    background: #f6b8c3;
+    cursor: not-allowed;
+}
+
+.syzm-btn--ghost {
+    flex: 0 0 auto;
+    padding: 0 18px;
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+}
+
+.syzm-btn--ghost:hover {
+    background: #ffd9e1;
+}
+
+.syzm-btn--sm {
+    flex: 0 0 auto;
+    height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 16px;
+}
+
+/* ---------- 13. Tab 选项卡 ---------- */
+.syzm-tabs {
+    display: flex;
+    background: #fff;
+    border-bottom: 1px solid var(--syzm-border);
+    position: sticky;
+    top: 46px;
+    z-index: 30;
+}
+
+.syzm-tabs--flat {
+    top: 0;
+}
+
+.syzm-tab {
+    flex: 1;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--syzm-text-sub);
+    cursor: pointer;
+    position: relative;
+    transition: color var(--syzm-fast);
+}
+
+.syzm-tab.is-active {
+    color: var(--syzm-primary);
+    font-weight: 600;
+}
+
+.syzm-tab.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--syzm-primary);
+    animation: syzm-fade-up 0.3s ease;
+}
+
+.syzm-panel {
+    display: none;
+    padding: 10px 0;
+}
+
+.syzm-panel.is-active {
+    display: block;
+    animation: syzm-fade-up 0.3s ease;
+}
+
+/* ---------- 14. 个人中心 ---------- */
+.syzm-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 16px;
+    background: linear-gradient(135deg, #FF5C7A, var(--syzm-primary));
+    color: #fff;
+}
+
+.syzm-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    overflow: hidden;
+}
+
+.syzm-profile__info h2 {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.syzm-profile__info p {
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.92;
+}
+
+.syzm-profile__link {
+    margin-left: auto;
+    padding: 5px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+    font-size: 12px;
+    transition: background var(--syzm-fast);
+}
+
+.syzm-profile__link:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.syzm-stat-row {
+    display: flex;
+    margin: -14px 12px 10px;
+    padding: 14px 0;
+    background: #fff;
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+    position: relative;
+}
+
+.syzm-stat {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid var(--syzm-border);
+}
+
+.syzm-stat:last-child {
+    border-right: none;
+}
+
+.syzm-stat strong {
+    display: block;
+    font-size: 18px;
+    color: var(--syzm-primary);
+}
+
+.syzm-stat span {
+    font-size: 12px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-profile__entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 12px 10px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #fff2f4, #fff);
+    border: 1px solid var(--syzm-pink-line);
+    border-radius: var(--syzm-radius);
+    font-size: 13px;
+    color: var(--syzm-primary);
+    transition: transform var(--syzm-fast), box-shadow var(--syzm-fast);
+}
+
+.syzm-profile__entry:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--syzm-shadow);
+}
+
+/* ---------- 15. 订单卡片 ---------- */
+.syzm-order {
+    padding: 12px;
+    margin: 0 12px 10px;
+    background: #fff;
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+}
+
+.syzm-order__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--syzm-border);
+    font-size: 12px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-order__status {
+    color: var(--syzm-primary);
+    font-weight: 600;
+}
+
+.syzm-order__name {
+    margin: 10px 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--syzm-text);
+}
+
+.syzm-order__line {
+    font-size: 12px;
+    color: var(--syzm-text-sub);
+    line-height: 1.8;
+}
+
+.syzm-order__total {
+    margin-top: 8px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--syzm-primary);
+    font-weight: 700;
+}
+
+/* ---------- 16. 表单 ---------- */
+.syzm-form {
+    margin: 10px 12px;
+    padding: 18px 16px;
+    background: #fff;
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+}
+
+.syzm-field {
+    margin-bottom: 14px;
+}
+
+.syzm-field__label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+}
+
+.syzm-input {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--syzm-border);
+    border-radius: 8px;
+    background: #fafafa;
+    transition: border-color var(--syzm-fast), background var(--syzm-fast);
+}
+
+.syzm-input:focus {
+    border-color: var(--syzm-primary);
+    background: #fff;
+}
+
+.syzm-field__tip {
+    min-height: 16px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--syzm-primary);
+    opacity: 0;
+    transform: translateY(-3px);
+    transition: opacity var(--syzm-fast), transform var(--syzm-fast);
+}
+
+.syzm-field.has-error .syzm-input {
+    border-color: var(--syzm-primary);
+    background: #fff7f7;
+}
+
+.syzm-field.has-error .syzm-field__tip {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.syzm-field--row {
+    display: flex;
+    gap: 8px;
+}
+
+.syzm-captcha {
+    flex: 0 0 92px;
+    height: 42px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #eee;
+}
+
+.syzm-form__submit {
+    width: 100%;
+    height: 44px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 22px;
+    background: var(--syzm-primary);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--syzm-fast), background var(--syzm-fast);
+}
+
+.syzm-form__submit:active {
+    transform: scale(0.97);
+    background: var(--syzm-primary-dark);
+}
+
+.syzm-form__foot {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-form__foot a {
+    color: var(--syzm-primary);
+}
+
+/* ---------- 17. 后台表格 / 仪表盘 ---------- */
+.syzm-admin-tools {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+.syzm-admin-tools .syzm-input {
+    flex: 1;
+    height: 36px;
+}
+
+.syzm-table-wrap {
+    margin: 0 12px 10px;
+    background: #fff;
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+    overflow-x: auto;
+}
+
+.syzm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.syzm-table th,
+.syzm-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 1px solid var(--syzm-border);
+    white-space: nowrap;
+}
+
+.syzm-table th {
+    background: #fafafa;
+    color: var(--syzm-text-sub);
+    font-weight: 600;
+}
+
+.syzm-table tr:last-child td {
+    border-bottom: none;
+}
+
+.syzm-table tbody tr {
+    transition: background var(--syzm-fast);
+}
+
+.syzm-table tbody tr:hover {
+    background: var(--syzm-primary-bg);
+}
+
+.syzm-link {
+    margin-right: 8px;
+    color: var(--syzm-primary);
+    cursor: pointer;
+}
+
+.syzm-link--danger {
+    color: var(--syzm-text-light);
+}
+
+.syzm-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+    font-size: 11px;
+}
+
+.syzm-dash {
+    display: grid;
+    gap: 10px;
+    padding: 0 12px;
+}
+
+.syzm-dash__card {
+    background: #fff;
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+    padding: 12px;
+}
+
+.syzm-dash__card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: var(--syzm-text);
+}
+
+.syzm-dash__card canvas {
+    width: 100%;
+    height: 150px;
+    display: block;
+}
+
+/* ---------- 18. 弹窗 / 提示 ---------- */
+.syzm-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.syzm-modal.is-open {
+    display: flex;
+    animation: syzm-fade-in 0.2s ease;
+}
+
+.syzm-modal__panel {
+    width: 100%;
+    max-width: 360px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 18px 16px;
+    background: #fff;
+    border-radius: 12px;
+    animation: syzm-pop 0.28s cubic-bezier(0.26, 1.36, 0.5, 1);
+}
+
+.syzm-modal__title {
+    margin-bottom: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--syzm-text);
+}
+
+.syzm-modal__foot {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.syzm-modal__foot .syzm-btn {
+    height: 38px;
+    font-size: 14px;
+}
+
+.syzm-toast {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 80;
+    max-width: 260px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 13px;
+    text-align: center;
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--syzm-fast), transform var(--syzm-fast);
+}
+
+.syzm-toast.is-show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- 19. 空状态 / 加载 ---------- */
+.syzm-empty {
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--syzm-text-light);
+    font-size: 13px;
+}
+
+.syzm-empty strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--syzm-text-sub);
+}
+
+.syzm-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 40px 0;
+    color: var(--syzm-text-light);
+    font-size: 13px;
+}
+
+.syzm-loading::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--syzm-border);
+    border-top-color: var(--syzm-primary);
+    border-radius: 50%;
+    animation: syzm-spin 0.8s linear infinite;
+}
+
+/* ---------- 20. 返回顶部 ---------- */
+.syzm-totop {
+    position: fixed;
+    right: calc(50% - 200px);
+    bottom: calc(var(--syzm-nav-h) + 70px);
+    z-index: 35;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--syzm-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity var(--syzm-slow), transform var(--syzm-slow);
+}
+
+.syzm-totop.is-show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* ---------- 21. 底部导航 ---------- */
+.syzm-tabbar {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    width: 100%;
+    max-width: 420px;
+    height: 54px;
+    background: #fff;
+    border-top: 1px solid #f0f0f0;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.syzm-tabbar__item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 11px;
+    color: #999;
+    text-decoration: none;
+    position: relative;
+    transition: color .18s;
+}
+
+.syzm-tabbar__item svg {
+    width: 24px;
+    height: 24px;
+    color: #bbb;
+    transition: color .18s;
+}
+
+.syzm-tabbar__item.is-active {
+    color: #FF5500;
+    font-weight: 500;
+}
+
+.syzm-tabbar__item.is-active svg {
+    color: #FF5500;
+}
+
+/* 大麦 VIP 特殊样式 */
+.syzm-tabbar__item--vip svg { color: #C9A46A; }
+.syzm-tabbar__item--vip.is-active svg { color: #E8B84A; }
+.syzm-tabbar__item--vip.is-active { color: #E8B84A; }
+
+/* 红点角标（"我的"tab） */
+.syzm-tabbar__dot {
+    position: absolute;
+    top: 6px;
+    right: calc(50% - 16px);
+    width: 7px;
+    height: 7px;
+    background: #FF335C;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+.syzm-tabbar__dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    background: #FF335C;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: syzm-breathe 1.6s ease-in-out infinite;
+}
+
+/* ---------- 22. 动画关键帧 ---------- */
+@keyframes syzm-breathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+}
+
+@keyframes syzm-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes syzm-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes syzm-pop {
+    0% {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes syzm-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ---------- 23. AI 智能推荐 ---------- */
+.syzm-ai {
+    padding: 10px 0;
+}
+
+.syzm-ai__card {
+    padding: 14px;
+    margin: 0 12px 10px;
+    background: var(--syzm-card);
+    border-radius: var(--syzm-radius);
+    box-shadow: var(--syzm-shadow);
+}
+
+.syzm-ai__answer {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    border-radius: 4px 12px 12px 12px;
+    background: var(--syzm-primary-soft);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--syzm-text);
+    animation: syzm-fade-up 0.35s ease;
+}
+
+.syzm-ai__answer::before {
+    content: "AI";
+    display: inline-block;
+    margin-right: 6px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--syzm-primary);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    vertical-align: 1px;
+}
+
+.syzm-ai__tips {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--syzm-text-light);
+}
+
+.syzm-ai__config summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--syzm-text-sub);
+    list-style: none;
+}
+
+.syzm-ai__config summary::-webkit-details-marker {
+    display: none;
+}
+
+.syzm-ai__config summary::after {
+    content: "展开";
+    margin-left: 6px;
+    color: var(--syzm-primary);
+}
+
+.syzm-ai__config[open] summary::after {
+    content: "收起";
+}
+
+/* 轮播图（兼容旧首页结构，保留可用但首页已不再展示） */
+.syzm-banner {
+    position: relative;
+    margin: 0 0 10px;
+    overflow: hidden;
+    background: #ddd;
+    border-radius: var(--syzm-radius);
+}
+
+.syzm-banner__track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+.syzm-banner__item {
+    flex: 0 0 100%;
+    height: 160px;
+}
+
+.syzm-banner__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.syzm-banner__dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.syzm-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.55);
+    cursor: pointer;
+    transition: width var(--syzm-fast), background var(--syzm-fast);
+}
+
+.syzm-dot.is-active {
+    width: 16px;
+    border-radius: 4px;
+    background: var(--syzm-primary);
+}
+
+/* 双列卡片（旧结构兼容） */
+.syzm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.syzm-card {
+    background: var(--syzm-card);
+    border-radius: var(--syzm-radius);
+    overflow: hidden;
+    box-shadow: var(--syzm-shadow);
+    transition: transform var(--syzm-fast);
+}
+
+.syzm-card:active {
+    transform: scale(0.98);
+}
+
+.syzm-card__poster {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.syzm-card__body {
+    padding: 8px 10px 10px;
+}
+
+.syzm-card__name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--syzm-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.syzm-card__meta {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--syzm-text-light);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.syzm-price {
+    color: var(--syzm-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.syzm-price span {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* 横向列表卡片（common.js 输出，profile/search/ai 复用；对齐大麦竖向卡片观感） */
+.syzm-listcard {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border-bottom: 1px solid var(--syzm-border);
+}
+
+.syzm-listcard__img {
+    flex-shrink: 0;
+    width: 86px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: var(--syzm-radius);
+    background: #eee;
+}
+
+.syzm-listcard__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+}
+
+.syzm-listcard__name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--syzm-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.syzm-listcard__meta {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--syzm-text-sub);
+}
+
+.syzm-listcard__bottom {
+    margin-top: 6px;
+}
+
+.syzm-tags {
+    display: flex;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.syzm-tag {
+    padding: 1px 6px;
+    border-radius: var(--syzm-radius-sm);
+    font-size: 11px;
+    line-height: 1.6;
+    background: var(--syzm-primary-soft);
+    color: var(--syzm-primary);
+}
+
+.syzm-tag--gray {
+    background: #f2f2f2;
+    color: var(--syzm-text-sub);
+}
+
+/* ---------- 24. 窄屏适配 ---------- */
+@media (max-width: 360px) {
+    .syzm-vcard__poster {
+        width: 78px;
+        height: 104px;
+    }
+    .syzm-hcard {
+        width: 90px;
+    }
+    .syzm-hcard__poster {
+        width: 90px;
+        height: 120px;
+    }
+    .syzm-totop {
+        right: 10px;
+    }
+}

@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<!-- 文件：admin.html　页面：演出管理后台（仪表盘 + 三个实体 CRUD）　作者：SYZM　学号：24002120416　时间：2026-11-27 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 · 大麦</title>
+    <link rel="stylesheet" href="css/shaoyuzimeng.css">
+</head>
+<body>
+<div class="syzm-app">
+    <!-- 页头 -->
+    <header class="syzm-pagehead">
+        <a class="syzm-back" href="index.html">
+            <span>‹ 前台</span>
+        </a>
+        <h1 class="syzm-pagehead__title">管理后台</h1>
+        <span class="syzm-pagehead__extra" id="syzmAdminLogout">退出</span>
+    </header>
+
+    <!-- 主体 -->
+    <main class="syzm-main">
+        <div class="syzm-tabs">
+            <div class="syzm-tab is-active" data-syzm-tab="dash">仪表盘</div>
+            <div class="syzm-tab" data-syzm-tab="shows">演出</div>
+            <div class="syzm-tab" data-syzm-tab="categories">分类</div>
+            <div class="syzm-tab" data-syzm-tab="users">用户</div>
+        </div>
+
+        <!-- 仪表盘 -->
+        <section class="syzm-panel is-active" data-syzm-panel="dash">
+            <div class="syzm-stat-row" style="margin:0 0 10px">
+                <div class="syzm-stat"><strong id="syzmTotalShows">0</strong><span>演出</span></div>
+                <div class="syzm-stat"><strong id="syzmTotalOrders">0</strong><span>订单</span></div>
+                <div class="syzm-stat"><strong id="syzmTotalUsers">0</strong><span>用户</span></div>
+                <div class="syzm-stat"><strong id="syzmTotalAmount">0</strong><span>成交额</span></div>
+            </div>
+            <div class="syzm-dash">
+                <div class="syzm-dash__card">
+                    <h3>各分类演出数量</h3>
+                    <canvas id="syzmChartCategory" height="150"></canvas>
+                </div>
+                <div class="syzm-dash__card">
+                    <h3>近 7 天订单量趋势</h3>
+                    <canvas id="syzmChartTrend" height="150"></canvas>
+                </div>
+            </div>
+            <div class="syzm-admin-tools">
+                <button class="syzm-btn syzm-btn--ghost syzm-btn--sm" type="button" id="syzmResetData">恢复演示数据</button>
+            </div>
+        </section>
+
+        <!-- 演出管理 -->
+        <section class="syzm-panel" data-syzm-panel="shows">
+            <div class="syzm-admin-tools">
+                <input class="syzm-input" id="syzmShowSearch" type="text" placeholder="按名称搜索演出">
+                <button class="syzm-btn syzm-btn--sm" type="button" id="syzmAddShow">新增</button>
+            </div>
+            <div class="syzm-table-wrap">
+                <table class="syzm-table">
+                    <thead>
+                    <tr><th>ID</th><th>演出名称</th><th>分类</th><th>时间</th><th>最低价</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="syzmShowTable"><tr><td colspan="6">加载中</td></tr></tbody>
+                </table>
+            </div>
+            <div class="syzm-pager" id="syzmShowPager"></div>
+        </section>
+
+        <!-- 分类管理 -->
+        <section class="syzm-panel" data-syzm-panel="categories">
+            <div class="syzm-admin-tools">
+                <input class="syzm-input" id="syzmCategorySearch" type="text" placeholder="按名称搜索分类">
+                <button class="syzm-btn syzm-btn--sm" type="button" id="syzmAddCategory">新增</button>
+            </div>
+            <div class="syzm-table-wrap">
+                <table class="syzm-table">
+                    <thead>
+                    <tr><th>ID</th><th>分类名称</th><th>演出数量</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="syzmCategoryTable"><tr><td colspan="4">加载中</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 用户管理 -->
+        <section class="syzm-panel" data-syzm-panel="users">
+            <div class="syzm-admin-tools">
+                <input class="syzm-input" id="syzmUserSearch" type="text" placeholder="按用户名搜索">
+                <button class="syzm-btn syzm-btn--sm" type="button" id="syzmAddUser">新增</button>
+            </div>
+            <div class="syzm-table-wrap">
+                <table class="syzm-table">
+                    <thead>
+                    <tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>角色</th><th>操作</th></tr>
+                    </thead>
+                    <tbody id="syzmUserTable"><tr><td colspan="6">加载中</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- 新增 / 编辑弹窗 -->
+    <div class="syzm-modal" id="syzmShowModal">
+        <div class="syzm-modal__panel">
+            <h3 class="syzm-modal__title" id="syzmModalTitle">新增演出</h3>
+            <form id="syzmShowForm">
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormName">演出名称</label>
+                    <input class="syzm-input" id="syzmFormName" type="text" placeholder="请输入演出名称">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormCategory">所属分类</label>
+                    <select class="syzm-input" id="syzmFormCategory"></select>
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormCity">城市</label>
+                    <input class="syzm-input" id="syzmFormCity" type="text" placeholder="如：大连">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormVenue">场馆</label>
+                    <input class="syzm-input" id="syzmFormVenue" type="text" placeholder="如：大连体育中心体育馆">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormTime">演出时间</label>
+                    <input class="syzm-input" id="syzmFormTime" type="text" placeholder="如：2026-12-08 19:30">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormPrice">最低票价</label>
+                    <input class="syzm-input" id="syzmFormPrice" type="number" min="1" placeholder="如：380">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmFormStatus">状态</label>
+                    <select class="syzm-input" id="syzmFormStatus">
+                        <option value="售票中">售票中</option>
+                        <option value="预售">预售</option>
+                        <option value="已结束">已结束</option>
+                    </select>
+                </div>
+                <div class="syzm-modal__foot">
+                    <button class="syzm-btn syzm-btn--ghost" type="button" id="syzmModalCancel">取消</button>
+                    <button class="syzm-btn" type="submit">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 分类新增 / 编辑弹窗 -->
+    <div class="syzm-modal" id="syzmCategoryModal">
+        <div class="syzm-modal__panel">
+            <h3 class="syzm-modal__title" id="syzmCategoryModalTitle">新增分类</h3>
+            <form id="syzmCategoryForm">
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmCategoryName">分类名称</label>
+                    <input class="syzm-input" id="syzmCategoryName" type="text" placeholder="如：相声曲艺">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmCategoryShort">入口文字（1 个字）</label>
+                    <input class="syzm-input" id="syzmCategoryShort" type="text" maxlength="1" placeholder="如：曲">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmCategoryColor">主题色</label>
+                    <input class="syzm-input" id="syzmCategoryColor" type="color" value="#ff4d4f" style="padding:4px 8px">
+                </div>
+                <div class="syzm-modal__foot">
+                    <button class="syzm-btn syzm-btn--ghost" type="button" id="syzmCategoryCancel">取消</button>
+                    <button class="syzm-btn" type="submit">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 用户新增 / 编辑弹窗 -->
+    <div class="syzm-modal" id="syzmUserModal">
+        <div class="syzm-modal__panel">
+            <h3 class="syzm-modal__title" id="syzmUserModalTitle">新增用户</h3>
+            <form id="syzmUserForm">
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmUserName">用户名</label>
+                    <input class="syzm-input" id="syzmUserName" type="text" placeholder="4-16 位字母、数字或下划线">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmUserNickname">昵称</label>
+                    <input class="syzm-input" id="syzmUserNickname" type="text" placeholder="如：小明">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmUserPhone">手机号</label>
+                    <input class="syzm-input" id="syzmUserPhone" type="text" maxlength="11" placeholder="11 位手机号">
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmUserRole">角色</label>
+                    <select class="syzm-input" id="syzmUserRole">
+                        <option value="user">普通用户</option>
+                        <option value="admin">管理员</option>
+                    </select>
+                </div>
+                <div class="syzm-field">
+                    <label class="syzm-field__label" for="syzmUserPassword">密码</label>
+                    <input class="syzm-input" id="syzmUserPassword" type="password" placeholder="不修改请留空（新增必填）">
+                </div>
+                <div class="syzm-modal__foot">
+                    <button class="syzm-btn syzm-btn--ghost" type="button" id="syzmUserCancel">取消</button>
+                    <button class="syzm-btn" type="submit">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <!-- 底部导航 -->
+    <nav class="syzm-tabbar">
+        <a class="syzm-tabbar__item " href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3.5l9 7V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+            <span>首页</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.8" fill="currentColor" stroke="none"></circle></svg>
+            <span>影院·场馆</span>
+        </a>
+        <a class="syzm-tabbar__item syzm-tabbar__item--vip " href="ai.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3.5v5.5c0 4-2.8 7.2-7.5 8.5-4.7-1.3-7.5-4.5-7.5-8.5V6l7.5-3.5z"></path><path d="M9 8.5l3 4 3-4" stroke-width="2.2" fill="none"></path></svg>
+            <span>大麦 VIP</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.8"></circle></svg>
+            <span>现场</span>
+        </a>
+        <a class="syzm-tabbar__item is-active" href="profile.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><circle cx="8.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="12" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+            <span>我的</span>
+            <span class="syzm-tabbar__dot"></span>
+        </a>
+    </nav>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

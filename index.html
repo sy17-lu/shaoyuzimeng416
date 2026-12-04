@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<!-- 文件：index.html　页面：首页（一级）　作者：SYZM　学号：24002120416　时间：2026-11-27 -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大麦 · 演出购票</title>
+    <link rel="stylesheet" href="css/shaoyuzimeng.css">
+</head>
+<body>
+<div class="syzm-app">
+    <!-- 顶栏：城市 + 胶囊搜索 + 右侧图标 -->
+    <header class="syzm-topbar">
+        <span class="syzm-city">北京
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </span>
+        <a class="syzm-topbar__search" href="search.html" aria-label="搜索">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>搜索明星、演出比赛、场馆</span>
+        </a>
+        <span class="syzm-topbar__icons">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="扫码"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><path d="M14 14h3v3h-3z M20 14v3 M14 20h3 M20 20v1"></path></svg>
+            <a href="profile.html" aria-label="我的">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </a>
+        </span>
+    </header>
+
+    <!-- 主体 -->
+    <main class="syzm-main">
+        <!-- 分类入口宫格（2 行 × 5 列 · 大麦 10 分类） -->
+        <nav class="syzm-cats" aria-label="演出分类">
+            <a class="syzm-cat" href="list.html?categoryId=1">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #FFB800 0%, #FF6B00 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><line x1="12" y1="18" x2="12" y2="22"></line><line x1="8" y1="22" x2="16" y2="22"></line></svg>
+                </span>
+                <span class="syzm-cat__name">演唱会</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=2">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #A78BFA 0%, #7C3AED 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="1"></rect><path d="M6 14V8l6-4 6 4v6"></path><circle cx="9" cy="17" r="1" fill="#fff" stroke="none"></circle><circle cx="15" cy="17" r="1" fill="#fff" stroke="none"></circle></svg>
+                </span>
+                <span class="syzm-cat__name">话剧音乐剧</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #FFB347 0%, #FF6B35 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="7" cy="12" r="1" fill="#fff" stroke="none"></circle><circle cx="17" cy="12" r="1" fill="#fff" stroke="none"></circle><path d="M9 8l4 6M13 8l-4 6"></path></svg>
+                </span>
+                <span class="syzm-cat__name">电影</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #34D399 0%, #059669 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V12h8v9"></path><path d="M12 3l4 9H8z"></path><line x1="4" y1="21" x2="20" y2="21"></line></svg>
+                </span>
+                <span class="syzm-cat__name">景点乐园</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #60A5FA 0%, #1D4ED8 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M8 14l2-2 3 3 3-5"></path></svg>
+                </span>
+                <span class="syzm-cat__name">体育电竞</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=3">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #F472B6 0%, #9333EA 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                </span>
+                <span class="syzm-cat__name">音乐节</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #C084FC 0%, #EC4899 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v13"></path><circle cx="6" cy="18" r="3"></circle><path d="M18 3l-6 6"></path><path d="M18 9v12"></path><circle cx="18" cy="21" r="3"></circle></svg>
+                </span>
+                <span class="syzm-cat__name">Livehouse</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #818CF8 0%, #4338CA 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"></circle><path d="M8 21v-6a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4v6"></path><circle cx="12" cy="13" r="1" fill="#fff" stroke="none"></circle></svg>
+                </span>
+                <span class="syzm-cat__name">舞蹈舞剧</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=2">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #F87171 0%, #BE185D 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="4"></circle><circle cx="15" cy="10" r="4"></circle><path d="M5 20c2-3 6-4 8-4s6 1 8 4"></path></svg>
+                </span>
+                <span class="syzm-cat__name">喜剧脱口秀</span>
+            </a>
+            <a class="syzm-cat" href="list.html?categoryId=0">
+                <span class="syzm-cat__icon" style="background: linear-gradient(135deg, #FB923C 0%, #DC2626 100%);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c4-4 10-4 16-4"></path><path d="M3 12c4 4 10 4 16 4"></path><path d="M19 12l2-2v4z"></path></svg>
+                </span>
+                <span class="syzm-cat__name">相声曲艺</span>
+            </a>
+        </nav>
+
+        <!-- 抢票播报站（数据由 /api/banners 第一条渲染） -->
+        <section class="syzm-broadcast" id="syzmBroadcast"></section>
+
+        <!-- 近期演出 -->
+        <section class="syzm-sec">
+            <div class="syzm-sec__head">
+                <h2 class="syzm-sec__title">近期演出</h2>
+                <a class="syzm-cal-link" href="list.html">日历
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+            </div>
+        </section>
+        <div class="syzm-weekdays" id="syzmWeekdays"></div>
+        <div class="syzm-hscroll" id="syzmRecentScroll"><div class="syzm-loading">加载中</div></div>
+
+        <!-- 更多演出 -->
+        <section class="syzm-sec" style="margin-top:14px">
+            <div class="syzm-sec__head">
+                <h2 class="syzm-sec__title">更多演出</h2>
+            </div>
+        </section>
+        <div class="syzm-filterbar">
+            <span class="syzm-filterbar__item" data-syzm-filter="cat">全部分类
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+            <span class="syzm-filterbar__item" data-syzm-filter="time">全部时间
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+            <span class="syzm-filterbar__item is-active" data-syzm-filter="sort" data-sort="hot">推荐排序</span>
+            <span class="syzm-filterbar__item" data-syzm-filter="sort" data-sort="price">距离最近</span>
+        </div>
+        <div class="syzm-vlist" id="syzmMoreList"><div class="syzm-loading">加载中</div></div>
+    </main>
+
+    <!-- 返回顶部 -->
+    <button class="syzm-totop" type="button" aria-label="返回顶部">↑</button>
+    <!-- 底部导航 -->
+    <nav class="syzm-tabbar">
+        <a class="syzm-tabbar__item is-active" href="index.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3.5l9 7V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1v-9.5z"></path></svg>
+            <span>首页</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"></path><circle cx="12" cy="9" r="2.8" fill="currentColor" stroke="none"></circle></svg>
+            <span>影院·场馆</span>
+        </a>
+        <a class="syzm-tabbar__item syzm-tabbar__item--vip " href="ai.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l7.5 3.5v5.5c0 4-2.8 7.2-7.5 8.5-4.7-1.3-7.5-4.5-7.5-8.5V6l7.5-3.5z"></path><path d="M9 8.5l3 4 3-4" stroke-width="2.2" fill="none"></path></svg>
+            <span>大麦 VIP</span>
+        </a>
+        <a class="syzm-tabbar__item " href="list.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.8"></circle></svg>
+            <span>现场</span>
+        </a>
+        <a class="syzm-tabbar__item " href="profile.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path><circle cx="8.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="12" cy="11" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="11" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+            <span>我的</span>
+            <span class="syzm-tabbar__dot"></span>
+        </a>
+    </nav>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
