@@ -97,10 +97,10 @@
 | 演出列表 | `GET /api/admin/shows?page=&size=&kw=` | 支持关键词搜索与分页 |
 | 新增 / 编辑演出 | `POST /api/admin/shows` | 传 `id` 为编辑，不传为新增 |
 | 删除演出 | `DELETE /api/admin/shows/:id` | 同时更新统计 |
-| 分类列表 | `GET /api/admin/categories?kw=` | 附带该分类下演出数量 |
+| 分类列表 | `GET /api/admin/categories?page=&size=&kw=` | 分页返回 total/page/pages/list，附该分类下演出数量 |
 | 新增 / 编辑分类 | `POST /api/admin/categories` | 传 `id` 为编辑，不传为新增 |
 | 删除分类 | `DELETE /api/admin/categories/:id` | 分类被占用返回 `1003` |
-| 用户列表 | `GET /api/admin/users?kw=` | 不返回密码字段 |
+| 用户列表 | `GET /api/admin/users?page=&size=&kw=` | 分页返回，不返回密码字段 |
 | 新增 / 编辑用户 | `POST /api/admin/users` | 传 `id` 为编辑；编辑时密码留空表示不修改 |
 | 删除用户 | `DELETE /api/admin/users/:id` | 默认管理员返回 `1004` |
 | 仪表盘统计 | `GET /api/admin/stats` | 汇总 + 分类分布 + 近 7 天订单趋势 |

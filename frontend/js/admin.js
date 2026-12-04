@@ -8,8 +8,34 @@ const syzmAdminState = {
     showPage: 1,
     showPages: 1,
     showKw: '',
+    categoryPage: 1,
+    categoryPages: 1,
+    categoryKw: '',
+    userPage: 1,
+    userPages: 1,
+    userKw: '',
     editingId: 0
 };
+
+/** 渲染分页条：上一页 / 当前页 / 下一页，回调传入目标页码 */
+function syzmRenderPager(pager, data, onGo) {
+    if (!pager) {
+        return;
+    }
+    let pagerHtml = '<button type="button" data-syzm-page="' + (data.page - 1) + '"' + (data.page <= 1 ? ' disabled' : '') + '>上一页</button>';
+    pagerHtml += '<span class="syzm-pager__info">' + data.page + ' / ' + data.pages + ' 页</span>';
+    pagerHtml += '<button type="button" data-syzm-page="' + (data.page + 1) + '"' + (data.page >= data.pages ? ' disabled' : '') + '>下一页</button>';
+    pager.innerHTML = pagerHtml;
+    pager.querySelectorAll('[data-syzm-page]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const page = Number(button.getAttribute('data-syzm-page'));
+            if (page < 1 || page > data.pages) {
+                return;
+            }
+            onGo(page);
+        });
+    });
+}
 
 /* ---------- 鉴权拦截 ---------- */
 function syzmAdminGuard() {
@@ -244,19 +270,9 @@ async function syzmLoadShows() {
         });
     });
 
-    let pagerHtml = '<button type="button" data-syzm-page="' + (data.page - 1) + '"' + (data.page <= 1 ? ' disabled' : '') + '>上一页</button>';
-    pagerHtml += '<span class="syzm-pager__info">' + data.page + ' / ' + data.pages + ' 页</span>';
-    pagerHtml += '<button type="button" data-syzm-page="' + (data.page + 1) + '"' + (data.page >= data.pages ? ' disabled' : '') + '>下一页</button>';
-    pager.innerHTML = pagerHtml;
-    pager.querySelectorAll('[data-syzm-page]').forEach(function (button) {
-        button.addEventListener('click', function () {
-            const page = Number(button.getAttribute('data-syzm-page'));
-            if (page < 1 || page > syzmAdminState.showPages) {
-                return;
-            }
-            syzmAdminState.showPage = page;
-            syzmLoadShows();
-        });
+    syzmRenderPager(pager, data, function (page) {
+        syzmAdminState.showPage = page;
+        syzmLoadShows();
     });
 }
 
@@ -336,9 +352,27 @@ function syzmBindShowForm() {
 /* ---------- 分类管理 ---------- */
 async function syzmLoadCategories() {
     const tbody = document.getElementById('syzmCategoryTable');
-    const keyword = document.getElementById('syzmCategorySearch').value.trim();
-    const result = await syzmApi.adminListCategories(keyword);
-    tbody.innerHTML = result.data.list.length ? result.data.list.map(function (category) {
+    const pager = document.getElementById('syzmCategoryPager');
+    tbody.innerHTML = '<tr><td colspan="4">加载中</td></tr>';
+    const result = await syzmApi.adminListCategories({
+        page: syzmAdminState.categoryPage,
+        size: 5,
+        kw: syzmAdminState.categoryKw
+    });
+    if (result.code !== 0) {
+        tbody.innerHTML = '<tr><td colspan="4">' + syzmEscape(result.message) + '</td></tr>';
+        if (pager) {
+            pager.innerHTML = '';
+        }
+        return;
+    }
+    const data = result.data;
+    if (!data.list.length && syzmAdminState.categoryPage > 1) {
+        syzmAdminState.categoryPage = data.pages;
+        return syzmLoadCategories();
+    }
+    syzmAdminState.categoryPages = data.pages;
+    tbody.innerHTML = data.list.length ? data.list.map(function (category) {
         return ''
             + '<tr>'
             + '  <td>' + category.id + '</td>'
@@ -352,7 +386,7 @@ async function syzmLoadCategories() {
     }).join('') : '<tr><td colspan="4">暂无数据</td></tr>';
     tbody.querySelectorAll('[data-syzm-cat-edit]').forEach(function (item) {
         item.addEventListener('click', function () {
-            syzmOpenCategoryModal(Number(item.getAttribute('data-syzm-cat-edit')), result.data.list);
+            syzmOpenCategoryModal(Number(item.getAttribute('data-syzm-cat-edit')), data.list);
         });
     });
     tbody.querySelectorAll('[data-syzm-cat-del]').forEach(function (item) {
@@ -365,14 +399,36 @@ async function syzmLoadCategories() {
             await syzmLoadCategories();
         });
     });
+    syzmRenderPager(pager, data, function (page) {
+        syzmAdminState.categoryPage = page;
+        syzmLoadCategories();
+    });
 }
 
 /* ---------- 用户管理 ---------- */
 async function syzmLoadUsers() {
     const tbody = document.getElementById('syzmUserTable');
-    const keyword = document.getElementById('syzmUserSearch').value.trim();
-    const result = await syzmApi.adminListUsers(keyword);
-    tbody.innerHTML = result.data.list.length ? result.data.list.map(function (user) {
+    const pager = document.getElementById('syzmUserPager');
+    tbody.innerHTML = '<tr><td colspan="6">加载中</td></tr>';
+    const result = await syzmApi.adminListUsers({
+        page: syzmAdminState.userPage,
+        size: 5,
+        kw: syzmAdminState.userKw
+    });
+    if (result.code !== 0) {
+        tbody.innerHTML = '<tr><td colspan="6">' + syzmEscape(result.message) + '</td></tr>';
+        if (pager) {
+            pager.innerHTML = '';
+        }
+        return;
+    }
+    const data = result.data;
+    if (!data.list.length && syzmAdminState.userPage > 1) {
+        syzmAdminState.userPage = data.pages;
+        return syzmLoadUsers();
+    }
+    syzmAdminState.userPages = data.pages;
+    tbody.innerHTML = data.list.length ? data.list.map(function (user) {
         return ''
             + '<tr>'
             + '  <td>' + user.id + '</td>'
@@ -388,7 +444,7 @@ async function syzmLoadUsers() {
     }).join('') : '<tr><td colspan="6">暂无数据</td></tr>';
     tbody.querySelectorAll('[data-syzm-user-edit]').forEach(function (item) {
         item.addEventListener('click', function () {
-            syzmOpenUserModal(Number(item.getAttribute('data-syzm-user-edit')), result.data.list);
+            syzmOpenUserModal(Number(item.getAttribute('data-syzm-user-edit')), data.list);
         });
     });
     tbody.querySelectorAll('[data-syzm-user-del]').forEach(function (item) {
@@ -401,6 +457,10 @@ async function syzmLoadUsers() {
             await syzmLoadUsers();
             await syzmLoadDashboard();
         });
+    });
+    syzmRenderPager(pager, data, function (page) {
+        syzmAdminState.userPage = page;
+        syzmLoadUsers();
     });
 }
 
@@ -568,13 +628,17 @@ document.addEventListener('DOMContentLoaded', async function () {
     syzmBindCategoryForm();
     syzmBindUserForm();
 
-    document.getElementById('syzmCategorySearch').addEventListener('input', function () {
-        clearTimeout(syzmAdminState.timer);
-        syzmAdminState.timer = setTimeout(syzmLoadCategories, 300);
+    document.getElementById('syzmCategorySearch').addEventListener('input', function (event) {
+        syzmAdminState.categoryKw = event.target.value.trim();
+        syzmAdminState.categoryPage = 1;
+        clearTimeout(syzmAdminState.categoryTimer);
+        syzmAdminState.categoryTimer = setTimeout(syzmLoadCategories, 300);
     });
-    document.getElementById('syzmUserSearch').addEventListener('input', function () {
-        clearTimeout(syzmAdminState.timer);
-        syzmAdminState.timer = setTimeout(syzmLoadUsers, 300);
+    document.getElementById('syzmUserSearch').addEventListener('input', function (event) {
+        syzmAdminState.userKw = event.target.value.trim();
+        syzmAdminState.userPage = 1;
+        clearTimeout(syzmAdminState.userTimer);
+        syzmAdminState.userTimer = setTimeout(syzmLoadUsers, 300);
     });
     document.getElementById('syzmOrderSearch').addEventListener('input', function () {
         clearTimeout(syzmAdminState.timer);

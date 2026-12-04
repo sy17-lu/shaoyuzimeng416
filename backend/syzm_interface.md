@@ -219,11 +219,12 @@ Content-Type: application/json
 - 修改时间：2026-12-04
 
 ### 15. 分类列表（后台，含 showCount）
-- 接口路径：`/api/admin/categories`
+- 接口路径：`/api/admin/categories?page=1&size=5&kw=`
 - HTTP 方法：`GET`
-- 请求参数（Query）：`kw`（按名称模糊）
-- 响应格式：`data = { total, list }`，元素字段 `id / name / short / color / showCount`
-- 修改时间：2026-12-04
+- 请求参数（Query）：`page`（页码，默认 1）、`size`（每页条数，默认 5）、`kw`（按名称模糊）
+- 响应格式：`data = { total, page, pages, list }`，元素字段 `id / name / short / color / showCount`
+- 响应示例：`{ "code": 0, "msg": "ok", "data": { "total": 8, "page": 1, "pages": 2, "list": [ { "id": 1, "name": "演唱会", "showCount": 3 } ] } }`
+- 修改时间：2026-12-04（新增 page/size 分页）
 
 ### 16. 分类新增 / 编辑
 - 接口路径：`/api/admin/categories`
@@ -241,11 +242,12 @@ Content-Type: application/json
 - 修改时间：2026-12-04
 
 ### 18. 用户列表（后台）
-- 接口路径：`/api/admin/users`
+- 接口路径：`/api/admin/users?page=1&size=5&kw=`
 - HTTP 方法：`GET`
-- 请求参数（Query）：`kw`（按用户名模糊）
-- 响应格式：`data = { total, list }`，元素字段 `id / username / nickname / phone / role / createdAt`（**不含密码哈希**）
-- 修改时间：2026-12-04
+- 请求参数（Query）：`page`（页码，默认 1）、`size`（每页条数，默认 5）、`kw`（按用户名模糊）
+- 响应格式：`data = { total, page, pages, list }`，元素字段 `id / username / nickname / phone / role / createdAt`（**不含密码哈希**）
+- 响应示例：`{ "code": 0, "msg": "ok", "data": { "total": 8, "page": 1, "pages": 2, "list": [ { "id": 1, "username": "admin", "nickname": "管理员", "role": "admin" } ] } }`
+- 修改时间：2026-12-04（新增 page/size 分页）
 
 ### 19. 用户新增 / 编辑
 - 接口路径：`/api/admin/users`

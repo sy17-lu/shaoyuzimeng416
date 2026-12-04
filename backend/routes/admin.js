@@ -138,16 +138,23 @@ router.delete('/shows/:id', async (req, res, next) => {
 /* ==================== 分类 CRUD ==================== */
 router.get('/categories', async (req, res, next) => {
   try {
+    const page = Number(req.query.page) || 1;
+    const size = Number(req.query.size) || 5;
     const kw = String(req.query.kw || '').trim();
     const [catRows, showRows] = await Promise.all([
       syzm_query('SELECT * FROM syzm_category ORDER BY syzm_id ASC'),
       syzm_query('SELECT * FROM syzm_show'),
     ]);
     const shows = syzm_mapShows(showRows);
-    const list = syzm_mapCategories(catRows)
+    const matched = syzm_mapCategories(catRows)
       .filter(c => !kw || c.name.indexOf(kw) > -1)
       .map(c => Object.assign({}, c, { showCount: shows.filter(s => s.categoryId === c.id).length }));
-    res.syzm_ok({ total: list.length, list });
+    res.syzm_ok({
+      total: matched.length,
+      page,
+      pages: Math.max(1, Math.ceil(matched.length / size)),
+      list: matched.slice((page - 1) * size, page * size),
+    });
   } catch (err) { next(err); }
 });
 
@@ -186,10 +193,17 @@ const USERNAME_RE = /^\w{4,16}$/;
 
 router.get('/users', async (req, res, next) => {
   try {
+    const page = Number(req.query.page) || 1;
+    const size = Number(req.query.size) || 5;
     const kw = String(req.query.kw || '').trim().toLowerCase();
     const rows = await syzm_query('SELECT * FROM syzm_user ORDER BY syzm_id ASC');
-    const list = syzm_mapUsers(rows).filter(u => !kw || u.username.toLowerCase().indexOf(kw) > -1);
-    res.syzm_ok({ total: list.length, list });
+    const matched = syzm_mapUsers(rows).filter(u => !kw || u.username.toLowerCase().indexOf(kw) > -1);
+    res.syzm_ok({
+      total: matched.length,
+      page,
+      pages: Math.max(1, Math.ceil(matched.length / size)),
+      list: matched.slice((page - 1) * size, page * size),
+    });
   } catch (err) { next(err); }
 });
 

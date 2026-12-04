@@ -254,8 +254,13 @@ const syzmApi = {
     },
 
     /** ------- 后台：分类 CRUD ------- */
-    async adminListCategories(kw) {
-        return syzmRequest('/api/admin/categories' + syzmBuildQuery({ kw: kw }));
+    async adminListCategories(options) {
+        const query = Object.assign({ page: 1, size: 5, kw: '' }, typeof options === 'string' ? { kw: options } : (options || {}));
+        return syzmRequest('/api/admin/categories' + syzmBuildQuery({
+            page: query.page,
+            size: query.size,
+            kw: query.kw
+        }));
     },
 
     async adminSaveCategory(payload) {
@@ -267,8 +272,13 @@ const syzmApi = {
     },
 
     /** ------- 后台：用户 CRUD ------- */
-    async adminListUsers(kw) {
-        return syzmRequest('/api/admin/users' + syzmBuildQuery({ kw: kw }));
+    async adminListUsers(options) {
+        const query = Object.assign({ page: 1, size: 5, kw: '' }, typeof options === 'string' ? { kw: options } : (options || {}));
+        return syzmRequest('/api/admin/users' + syzmBuildQuery({
+            page: query.page,
+            size: query.size,
+            kw: query.kw
+        }));
     },
 
     async adminSaveUser(payload) {
