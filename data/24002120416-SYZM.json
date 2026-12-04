@@ -2,6 +2,7 @@
   "code": 0,
   "message": "ok",
   "data": {
+    "_version": "2026.12.04",
     "banners": [
       { "id": 1, "showId": 1, "img": "images/banner1.png", "title": "周杰伦「嘉年华」世界巡回演唱会" },
       { "id": 2, "showId": 3, "img": "images/banner2.png", "title": "经典话剧《人间烟火》" },

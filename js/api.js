@@ -11,6 +11,7 @@ const SYZM_TOKEN_KEY = 'syzm_token';
 const SYZM_USER_KEY = 'syzm_user';
 const SYZM_FAV_KEY = 'syzm_favorites';
 const SYZM_HISTORY_KEY = 'syzm_search_history';
+const SYZM_DB_VERSION = '2026.12.04';
 
 /* ---------- 通用工具 ---------- */
 
@@ -69,8 +70,13 @@ const syzmDb = {
         const saved = localStorage.getItem(SYZM_DB_KEY);
         if (saved) {
             try {
-                this.cache = JSON.parse(saved);
-                return this.cache;
+                const parsed = JSON.parse(saved);
+                if (parsed && parsed._version === SYZM_DB_VERSION) {
+                    this.cache = parsed;
+                    return this.cache;
+                }
+                // 缓存版本对不上（脏数据 / 旧版本），丢弃后重新从 JSON 播种
+                localStorage.removeItem(SYZM_DB_KEY);
             } catch (error) {
                 localStorage.removeItem(SYZM_DB_KEY);
             }
@@ -78,6 +84,7 @@ const syzmDb = {
         const response = await fetch('./data/24002120416-SYZM.json');
         const json = await response.json();
         this.cache = json.data;
+        this.cache._version = SYZM_DB_VERSION;
         this.save(this.cache);
         return this.cache;
     },
